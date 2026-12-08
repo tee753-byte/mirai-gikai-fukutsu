@@ -41,7 +41,7 @@ export function ElectionStrip({ pathname }: { pathname: string }) {
       <span className="hidden sm:inline">
         12月27日（日）は福津市議会議員選挙
       </span>
-      <span className="ml-1 inline-flex items-center gap-0.5 underline underline-offset-2">
+      <span className="ml-1 inline-flex items-center gap-0.5 text-sm font-extrabold text-mirai-badge-yellow underline decoration-2 underline-offset-2">
         特集を見る
         <ArrowRight className="h-3.5 w-3.5" aria-hidden />
       </span>
