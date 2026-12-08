@@ -45,6 +45,14 @@ const DPI = 300;
 const RESULT_RE =
   /^(可決|否決|承認|不承認|同意|不同意|採択|不採択|認定|認定しない)$/;
 
+/** 87号の表は会派名が氏名の列へ重なるため、原本の左からの順序を明示する。 */
+const R8_9_MEMBER_NAMES = [
+  "中村恵輔", "山本祐平", "中村清隆", "石田まなみ", "豆田優子",
+  "井手口忠信", "中村晶代", "岩下豊", "戸田進一", "佐伯美保",
+  "榎本博", "大山隆之", "尾島武弘", "米山信", "倉元敏徳",
+  "秦浩", "髙山賢二",
+];
+
 function run(cmd: string, args: string[]): void {
   execFileSync(cmd, args, { stdio: ["ignore", "ignore", "inherit"] });
 }
@@ -181,17 +189,46 @@ function main() {
     "凡例『○は賛成』が見つかりません"
   );
   // 2. 議決結果（左端の列）。表の中にあるものだけ
-  const results = words
+  let results = words
     .filter(
       (w) => RESULT_RE.test(w.text) && w.y0 > heading.y1 && w.y0 < legend.y0
     )
     .sort((a, b) => a.y0 - b.y0);
+  // 87号は議決結果の列がなく、案件名が各行の先頭に並ぶ。
+  // 同じ左端から始まる案件名を行の基準にし、結果は賛否表から推測しない。
+  const hasResultColumn = results.length > 0;
+  if (!hasResultColumn) {
+    const titleStarts = words.filter(
+      (w) =>
+        w.y0 > heading.y1 &&
+        w.y0 < legend.y0 &&
+        w.x0 > 70 &&
+        w.x0 < 90 &&
+        w.x1 < 350
+    );
+    const left = Math.min(...titleStarts.map((w) => w.x0));
+    results = titleStarts
+      .filter((w) => Math.abs(w.x0 - left) < 1)
+      .sort((a, b) => a.y0 - b.y0)
+      .map((w) => ({ ...w, text: "未照合" }));
+  }
   if (results.length === 0) throw new Error("議決結果の列が見つかりません");
 
   // 3. 見出しと最初の議決結果のあいだにあるのが議員名。
   //    見出しは左端にあって縦に大きいため、下端(y1)で切ると姓の段が外れる。上端(y0)で切る
   const members = readMemberNames(words, heading.y0, results[0].y0);
   if (members.length < 2) throw new Error("議員名を読み取れませんでした");
+  if (!hasResultColumn && split.length === 1 && split[0].slug === "r8-9") {
+    if (members.length !== R8_9_MEMBER_NAMES.length) {
+      throw new Error(`議員の列数が合いません: ${members.length}`);
+    }
+    members.forEach((member, i) => {
+      if (!member.name.endsWith(R8_9_MEMBER_NAMES[i])) {
+        throw new Error(`議員名の順序が合いません: ${member.name}`);
+      }
+      member.name = R8_9_MEMBER_NAMES[i];
+    });
+  }
 
   const pitch =
     (members[members.length - 1].x - members[0].x) / (members.length - 1);
@@ -282,10 +319,15 @@ function main() {
     let owner = headings[0];
     for (const h of headings) if (result.y0 >= h.y) owner = h;
 
+    // 人事議案の候補者名は、このデータに写さない。議案側にも氏名を載せていない。
+    if (owner.slug === "r8-9" && titles[r].startsWith("農業委員会委員の任命")) {
+      return;
+    }
+
     const list = bySlug.get(owner.slug) ?? [];
     list.push({
       session: owner.label,
-      result: result.text,
+      ...(hasResultColumn ? { result: result.text } : {}),
       title: titles[r],
       votes,
     });
@@ -299,7 +341,7 @@ function main() {
     fs.writeFileSync(outPath, `${JSON.stringify(rows, null, 2)}\n`, "utf8");
     console.log(`\n${rows.length}件を ${outPath} に書き出しました`);
     for (const row of rows as {
-      result: string;
+      result?: string;
       title: string;
       votes: Record<string, string | null>;
     }[]) {
@@ -307,9 +349,11 @@ function main() {
       const yes = values.filter((m) => m === "賛成").length;
       const no = values.filter((m) => m === "反対").length;
       const absent = values.filter((m) => m === "欠席").length;
-      const consistent = row.result === "否決" ? yes < no : yes > no;
+      const consistent =
+        row.result === undefined ||
+        (row.result === "否決" ? yes < no : yes > no);
       console.log(
-        `  ${consistent ? " " : "❌"}[${row.result}] 賛成${yes} 反対${no} 欠席${absent}  ${row.title}`
+        `  ${consistent ? " " : "❌"}[${row.result ?? "結果は別資料で照合"}] 賛成${yes} 反対${no} 欠席${absent}  ${row.title}`
       );
     }
   }

@@ -53,6 +53,7 @@ import {
   seedMemberVotesR8_4,
   seedMemberVotesR8_6,
 } from "./seed-member-votes-r8-6";
+import { seedMemberVotesR8_9 } from "./seed-member-votes-r8-9";
 import { FUKUTSU_SESSIONS } from "./sessions";
 
 type AdminClient = ReturnType<typeof createAdminClient>;
@@ -85,6 +86,8 @@ const MEMBER_VOTES_SEEDERS: Record<
   // 議会だより86号（4月臨時会・6月定例会の2会期分）
   "r8-4": (supabase, sessionId) => seedMemberVotesR8_4(supabase, [sessionId]),
   "r8-6": (supabase, sessionId) => seedMemberVotesR8_6(supabase, [sessionId]),
+  // 議会だより87号
+  "r8-9": (supabase, sessionId) => seedMemberVotesR8_9(supabase, [sessionId]),
 };
 
 /**

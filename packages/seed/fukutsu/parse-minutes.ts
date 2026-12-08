@@ -232,7 +232,15 @@ export function buildTranscript(speeches: SpeechBlock[]): string {
 export function splitGeneralQuestions(
   blocks: SpeechBlock[]
 ): GeneralQuestionSection[] {
-  return splitBySection(blocks, QUESTION_END_RE);
+  const agendaStart = blocks.findIndex(
+    (block) =>
+      block.speakerType === "chairperson" &&
+      /日程第[１1]、?一般質問を/.test(block.text)
+  );
+  return splitBySection(
+    agendaStart < 0 ? blocks : blocks.slice(agendaStart + 1),
+    QUESTION_END_RE
+  );
 }
 
 /**
