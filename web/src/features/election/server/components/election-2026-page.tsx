@@ -72,7 +72,7 @@ export function Election2026Page() {
         <GroupLabel>投票する</GroupLabel>
 
         <Section id="schedule" title="日程">
-          <dl className="grid grid-cols-2 gap-3 sm:grid-cols-4">
+          <dl className="grid grid-cols-1 gap-3 sm:grid-cols-2 md:grid-cols-[1fr_2fr_1fr_0.7fr]">
             {[
               {
                 k: "告示日",
@@ -90,10 +90,12 @@ export function Election2026Page() {
             ].map((item) => (
               <div
                 key={item.k}
-                className="border-l-4 border-mirai-info-blue pl-3"
+                className={`border-l-4 border-mirai-info-blue pl-3 ${item.k === "期日前投票" ? "sm:col-span-2 md:col-span-1" : ""}`}
               >
                 <dt className="text-xs text-mirai-text-secondary">{item.k}</dt>
-                <dd className="font-bold text-mirai-text">{item.v}</dd>
+                <dd className="whitespace-nowrap text-sm font-bold tracking-tight text-mirai-text sm:text-base sm:tracking-normal">
+                  {item.v}
+                </dd>
               </div>
             ))}
           </dl>
