@@ -1,4 +1,4 @@
-import { ChevronRight } from "lucide-react";
+import { ChevronRight, ExternalLink } from "lucide-react";
 import Link from "next/link";
 import {
   CANDIDATES_2026,
@@ -48,14 +48,15 @@ export function CandidatesSection({ today }: { today: string }) {
             <h3 className="text-sm font-bold text-mirai-text">
               参考：告示前の立候補予定者情報（選挙ドットコム・外部サイト）
             </h3>
-            <p className="mt-2 text-sm">
-              <ExtLink href={PRE_ANNOUNCEMENT_MEDIA_LINK.url}>
-                {PRE_ANNOUNCEMENT_MEDIA_LINK.label}
-              </ExtLink>
-              <span className="ml-1 text-xs text-mirai-text-secondary">
-                （{PRE_ANNOUNCEMENT_MEDIA_LINK.checkedDate}確認）
-              </span>
-            </p>
+            <a
+              href={PRE_ANNOUNCEMENT_MEDIA_LINK.url}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="mt-3 inline-flex items-center gap-2 rounded-lg border border-primary-accent px-4 py-2.5 text-sm font-bold text-primary-accent transition-colors hover:bg-primary-accent hover:text-white focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary-accent"
+            >
+              {PRE_ANNOUNCEMENT_MEDIA_LINK.label}
+              <ExternalLink className="h-4 w-4 shrink-0" aria-hidden />
+            </a>
             <ul className="mt-3 list-disc pl-5 text-xs leading-relaxed text-mirai-text-secondary">
               <li>
                 このサイトが作った情報ではなく、立候補を予定している人がすべて載っているとは限りません。
