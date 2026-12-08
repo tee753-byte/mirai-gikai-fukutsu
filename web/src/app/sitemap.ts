@@ -50,6 +50,7 @@ const STATIC_PAGES: {
   { path: "/budget", priority: 0.8, changeFrequency: "monthly" },
   { path: "/seimu-katsudohi", priority: 0.6, changeFrequency: "monthly" },
   { path: "/search", priority: 0.7, changeFrequency: "weekly" },
+  { path: "/election/2026", priority: 0.9, changeFrequency: "daily" },
   { path: "/questions/members", priority: 0.7, changeFrequency: "weekly" },
   { path: "/committee-reports", priority: 0.7, changeFrequency: "weekly" },
   // 運営者情報・利用条件。検索から直接たどり着けるようにしておく

@@ -1,15 +1,12 @@
 /**
  * 2026年12月の福津市議会議員選挙の基本情報（特設ページ /election/2026 用）。
  *
- * 載せるのは、市選挙管理委員会が公表した日程と、今回の期日前投票所だけ。
- * 投票時間や当日の投票所は変わることがあるため、ここには書かず市のページへ案内する。
+ * 載せるのは、市選挙管理委員会が公表した日程と、今回の期日前投票所。
+ * 当日の投票所は区域によって異なるため、市のページへ案内する。
  *
  * 12月8日の自主解散については公式の議決結果の掲載待ち。
  * 選挙日程は市選挙管理委員会の発表にもとづき、変更があれば確認後に更新する。
  */
-
-/** 日程を市のページで確認した日。日程を確認し直したら更新する */
-export const ELECTION_2026_CHECKED_DATE = "2026年12月8日";
 
 export const ELECTION_2026 = {
   name: "福津市議会議員一般選挙",
@@ -77,24 +74,17 @@ export function shouldRaiseElectionBanner(today: string): boolean {
   return phase === "campaign" || phase === "voting_day";
 }
 
-/**
- * 期日前投票の時間。市の制度説明ページの記載（選挙ごとの発表ではない）
- */
+/** 今回の選挙について市選挙管理委員会が公表した期日前投票の時間 */
 export const EARLY_VOTING_HOURS = "午前8時30分から午後8時まで";
 
-/**
- * 今回の選挙の期日前投票所。市の発表が出たらここに入れる。空のあいだは
- * 画面に「発表が出しだい載せる」と出す。
- *
- * 市の制度説明ページには「令和7年3月23日執行の福岡県知事選挙の期日前投票所」
- * （福津市役所別館大ホール、津屋崎郷づくり交流センター大会議室）が載っているが、
- * 前回の場所を出すと、地名だけ覚えて行ってしまう読まれ方をするため載せない
- * （2026-11、Museレビュー）。
- */
-export const EARLY_VOTING_PLACES: { name: string; address: string }[] = [];
+/** 今回の選挙の期日前投票所。住所などの詳細は市の選挙案内にある */
+export const EARLY_VOTING_PLACES = [
+  "福津市役所別館1階大ホール",
+  "津屋崎郷づくり交流センター大会議室",
+] as const;
 
 export const EARLY_VOTING_SOURCE_URL =
-  "https://www.city.fukutsu.lg.jp/soshiki/somu/senkyo/shisei/1/seido/14268.html";
+  "https://www.city.fukutsu.lg.jp/shisei/senkyo/2027shigi.html";
 
 export const POLLING_PLACES_SOURCE_URL =
   "https://www.city.fukutsu.lg.jp/soshiki/somu/senkyo/shisei/1/seido/14274.html";

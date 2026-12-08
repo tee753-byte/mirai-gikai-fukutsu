@@ -2,9 +2,9 @@ name: Integration Tests
 
 on:
   push:
-    branches: [main, develop]
+    branches: [main, develop, fukutsu/develop]
   pull_request:
-    branches: [main, develop]
+    branches: [main, develop, fukutsu/develop]
 
 jobs:
   integration-test:
@@ -35,7 +35,7 @@ jobs:
           version: latest
 
       - name: Start Supabase
-        run: supabase start -x studio,imgproxy,logflare,vector,realtime,edge-runtime,supavisor,inbucket
+        run: supabase start -x studio,imgproxy,logflare,vector,realtime,edge-runtime,supavisor,mailpit
 
       - name: Run Integration Tests with Coverage
         run: pnpm test:integration:coverage
