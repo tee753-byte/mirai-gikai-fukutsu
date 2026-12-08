@@ -3,6 +3,10 @@
 import { usePathname } from "next/navigation";
 import type { ReactNode } from "react";
 import { siteConfig } from "@/config/site.config";
+import {
+  isElectionStripVisible,
+  todayInJapan,
+} from "@/features/election/shared/election-2026";
 import { isInterviewSection, isMainPage } from "@/lib/page-layout-utils";
 import { cn } from "@/lib/utils";
 
@@ -25,12 +29,18 @@ export function MainLayout({ children }: MainLayoutProps) {
    * 意図した見た目なので、余白を入れない。
    */
   const isTopPage = pathname === "/";
+  const hasElectionStrip = isElectionStripVisible(
+    todayInJapan(),
+    siteConfig.features.showElection2026Banner
+  );
 
   return (
     <div
       className={cn(
-        "relative max-w-[700px] mx-auto md:mt-24",
-        !isTopPage && "mt-24",
+        "relative mx-auto",
+        pathname === "/election/2026" ? "max-w-[1100px]" : "max-w-[700px]",
+        hasElectionStrip ? "md:mt-32" : "md:mt-24",
+        !isTopPage && (hasElectionStrip ? "mt-32" : "mt-24"),
         // インタビューページ以外ではshadowを表示
         !isInterview && "sm:shadow-lg",
         // TOPページと法案詳細ページのみ、チャットサイドバー用のオフセット

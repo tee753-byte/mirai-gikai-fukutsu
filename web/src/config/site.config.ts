@@ -106,6 +106,8 @@ export const siteConfig = {
      * レビューして採用を決定。
      */
     showSeimuKatsudohi: true as boolean,
+    /** 市議選の期間限定案内帯を表示する */
+    showElection2026Banner: true as boolean,
   },
 } as const;
 
