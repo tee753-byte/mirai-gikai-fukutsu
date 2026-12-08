@@ -6,8 +6,13 @@ import { usePathname } from "next/navigation";
 import { siteConfig } from "@/config/site.config";
 import { DifficultySelector } from "@/features/bill-difficulty/client/components/difficulty-selector";
 import type { DifficultyLevelEnum } from "@/features/bill-difficulty/shared/types";
+import {
+  isElectionStripVisible,
+  todayInJapan,
+} from "@/features/election/shared/election-2026";
 import { InterviewHeaderActions } from "@/features/interview-session/client/components/interview-header-actions";
 import { isInterviewPage, isMainPage } from "@/lib/page-layout-utils";
+import { ElectionStrip } from "./election-strip";
 import { HamburgerMenu } from "./hamburger-menu";
 import { NAV_LINKS } from "./nav-links";
 
@@ -31,6 +36,10 @@ export function HeaderClient({ difficultyLevel }: HeaderClientProps) {
   const showDifficultySelector = isMainPage(pathname);
   const showInterviewActions = isInterviewPage(pathname);
   const { base, area } = splitSiteName(siteConfig.siteName);
+  const showElectionStrip = isElectionStripVisible(
+    todayInJapan(),
+    siteConfig.features.showElection2026Banner
+  );
 
   return (
     <header className="px-3 fixed top-4 left-0 right-0 z-20 max-w-[1440px] mx-auto">
@@ -89,6 +98,7 @@ export function HeaderClient({ difficultyLevel }: HeaderClientProps) {
           </nav>
         </div>
       </div>
+      {showElectionStrip && <ElectionStrip pathname={pathname} />}
     </header>
   );
 }

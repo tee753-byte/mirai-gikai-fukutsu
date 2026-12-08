@@ -107,6 +107,16 @@
   --color-mirai-gradient-start: #eddad6;
   --color-mirai-gradient-end: #f7ebe8;
 
+  /* 出典など、本文中のリンク */
+  --color-mirai-link: #1f6fb2;
+
+  /* 選挙特集ページの投票率グラフ。選挙の種類を見分けるための色 */
+  --color-election-mayor: #2a78d6;
+  --color-election-council: #eb6834;
+  --color-election-council-text: #b4461b;
+  --color-election-house: #1baf7a;
+  --color-election-upper-house: #c98a00;
+
   /* 議案ステータス
      可決・否決が一目で見分けられるよう、結果ごとに色相を変えている。
      背景色はどれも淡くして、カード全体の落ち着いた見た目を壊さない */

@@ -270,7 +270,24 @@ export function SessionPreviewContent({
         みらい議会＠福津市は福津市議会が運営する公式サイトではありません。
       </p>
       <p className="mt-2 text-xs text-mirai-text-muted">
-        出典：{preview.sources.map((s) => s.label).join("／")}
+        出典：
+        {preview.sources.map((source, index) => (
+          <span key={source.label}>
+            {index > 0 && "／"}
+            {source.url ? (
+              <a
+                href={source.url}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="underline underline-offset-2"
+              >
+                {source.label}
+              </a>
+            ) : (
+              source.label
+            )}
+          </span>
+        ))}
       </p>
     </div>
   );

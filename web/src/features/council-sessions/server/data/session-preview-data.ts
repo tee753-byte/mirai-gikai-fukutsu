@@ -64,7 +64,7 @@ export type SessionPreviewData = {
   schedule: PreviewScheduleItem[];
   questionDays: PreviewQuestionDay[];
   bills: PreviewBill[];
-  sources: { label: string }[];
+  sources: { label: string; url?: string }[];
 };
 
 const SESSION_PREVIEW_DATA: Record<string, SessionPreviewData> = {
@@ -74,7 +74,7 @@ const SESSION_PREVIEW_DATA: Record<string, SessionPreviewData> = {
     slug: "r8-12",
     asOf: "令和8年12月8日",
     headline: "12月定例会、体育館の空調や避難所の備えなどを質問",
-    lead: "11月20日開会の12月定例会では、15名の議員による一般質問が予定され、日程は12月1日までに終了しました。学校体育館への空調設置や避難所の環境整備など、防災対策を取り上げる議員が複数いました。令和8年度一般会計補正予算（第3号）、施設の指定管理者の指定5件、議員提出の決議・意見書など、追加分を含む26件の議案等が審議されています。議決結果は福津市議会の発表を確認してから反映します。",
+    lead: "11月20日開会の12月定例会では、15名の議員による一般質問が予定され、日程は12月1日までに終了しました。学校体育館への空調設置や避難所の環境整備など、防災対策を取り上げる議員が複数いました。令和8年度一般会計補正予算（第3号）、施設の指定管理者の指定5件、議員提出の決議・意見書など、追加分を含む26件の議案等が審議されています。議会の自主解散を求める発議第8号「福津市議会の解散に関する決議」も提出され、議題に上がりました。議決結果は福津市議会の発表を確認してから反映します。",
     schedule: [
       {
         date: "11月20日（金）",
@@ -510,7 +510,10 @@ const SESSION_PREVIEW_DATA: Record<string, SessionPreviewData> = {
     sources: [
       { label: "福津市議会 令和8年12月定例会 会期日程表" },
       { label: "福津市議会 令和8年12月定例会 一般質問通告書" },
-      { label: "福津市議会 令和8年12月定例会 議案等" },
+      {
+        label: "福津市議会 令和8年12月定例会 議案等",
+        url: "https://www.city.fukutsu.lg.jp/gikai/koho/21474.html",
+      },
     ],
   },
 };
