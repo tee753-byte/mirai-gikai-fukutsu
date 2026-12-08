@@ -48,6 +48,7 @@ import { R8_2_SESSION_SLUG } from "../fukutsu/bills-r8-2";
 import { R7_6_SESSION_SLUG } from "../fukutsu/bills-r7-6";
 import { R8_4_SESSION_SLUG } from "../fukutsu/bills-r8-4";
 import { R8_6_SESSION_SLUG } from "../fukutsu/bills-r8-6";
+import { R8_9_SESSION_SLUG } from "../fukutsu/bills-r8-9";
 import { R7_9_SESSION_SLUG } from "../fukutsu/bills-r7-9";
 import { seedMemberVotes } from "../fukutsu/seed-member-votes";
 import { seedMemberVotesR7_6 } from "../fukutsu/seed-member-votes-r7-6";
@@ -57,6 +58,7 @@ import {
   seedMemberVotesR8_4,
   seedMemberVotesR8_6,
 } from "../fukutsu/seed-member-votes-r8-6";
+import { seedMemberVotesR8_9 } from "../fukutsu/seed-member-votes-r8-9";
 
 async function seedDatabase() {
   const supabase = createAdminClient();
@@ -306,6 +308,16 @@ async function seedDatabase() {
       : 0;
     console.log(
       `✅ Inserted ${memberVotesR8_6Count} bill member votes (r8-6)`
+    );
+
+    const r8_9SessionId = insertedCouncilSessions.find(
+      (cs) => cs.slug === R8_9_SESSION_SLUG
+    )?.id;
+    const memberVotesR8_9Count = r8_9SessionId
+      ? await seedMemberVotesR8_9(supabase, [r8_9SessionId])
+      : 0;
+    console.log(
+      `✅ Inserted ${memberVotesR8_9Count} bill member votes (r8-9)`
     );
 
     // 一般質問（福津市議会）

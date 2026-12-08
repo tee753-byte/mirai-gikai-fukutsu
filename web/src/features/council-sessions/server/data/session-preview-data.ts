@@ -68,14 +68,13 @@ export type SessionPreviewData = {
 };
 
 const SESSION_PREVIEW_DATA: Record<string, SessionPreviewData> = {
-  // 議案書は未入手（2026-11-14時点）のため、議案等は件名のみ。
-  // 議案書が届いたら reason を書き足す（議案ページの「理由」と同じ基準。r8-9 の予告は
+  // 議案等は公式の一覧にある件名のみ。理由を確認できたら書き足す（r8-9 の予告は
   // 2026-11-14に一般質問・議案の実データを入れたので削除した）。
   "r8-12": {
     slug: "r8-12",
-    asOf: "令和8年11月13日",
-    headline: "12月定例会、体育館の空調と避難所の備えに質問が集中",
-    lead: "11月20日開会の12月定例会では、15名の議員が一般質問を行う予定です。9月定例会に続き、学校体育館への空調設置や、避難所の環境整備などの防災対策を取り上げる議員が複数見られます。あわせて、令和8年度一般会計補正予算（第3号）、施設の指定管理者の指定5件、議員提出の「福津市議会の解散に関する決議」など、24件の議案等が審議される予定です。",
+    asOf: "令和8年12月8日",
+    headline: "12月定例会、体育館の空調や避難所の備えなどを質問",
+    lead: "11月20日開会の12月定例会では、15名の議員による一般質問が予定され、日程は12月1日までに終了しました。学校体育館への空調設置や避難所の環境整備など、防災対策を取り上げる議員が複数いました。令和8年度一般会計補正予算（第3号）、施設の指定管理者の指定5件、議員提出の決議・意見書など、追加分を含む26件の議案等が審議されています。議決結果は福津市議会の発表を確認してから反映します。",
     schedule: [
       {
         date: "11月20日（金）",
@@ -84,18 +83,18 @@ const SESSION_PREVIEW_DATA: Record<string, SessionPreviewData> = {
       },
       {
         date: "11月24日（火）",
-        label: "予算審査特別委員会・総務文教委員会",
-        desc: "補正予算5件と、職員給与等の条例改正・工事請負契約（議案第63〜65号・第84号）の審査",
+        label: "本会②・予算審査特別委員会・総務文教委員会",
+        desc: "議案第70号の訂正、補正予算5件と議案第63〜65号・第84号の審査",
       },
       {
         date: "11月25日（水）",
-        label: "本会②",
+        label: "本会③",
         desc: "一般質問とあわせて、補正予算5件と議案第63〜65号・第84号の討論・採決",
       },
       {
         date: "11月25日（水）〜12月1日（火）",
-        label: "一般質問（本会②〜⑤）",
-        desc: "15名の議員が登壇予定",
+        label: "一般質問（本会③〜⑥）",
+        desc: "15名の議員による質問を通告",
       },
       {
         date: "12月2日（水）〜4日（金）",
@@ -104,13 +103,13 @@ const SESSION_PREVIEW_DATA: Record<string, SessionPreviewData> = {
       },
       {
         date: "12月8日（火）",
-        label: "閉会・本会⑥",
-        desc: "各委員会報告、討論・採決",
+        label: "閉会・本会⑦",
+        desc: "各委員会報告、追加議案等の審議、討論・採決",
       },
     ],
     questionDays: [
       {
-        tag: "本会②",
+        tag: "本会③",
         date: "11月25日（水）",
         isoDate: "2026-11-25",
         members: [
@@ -178,7 +177,7 @@ const SESSION_PREVIEW_DATA: Record<string, SessionPreviewData> = {
         ],
       },
       {
-        tag: "本会③",
+        tag: "本会④",
         date: "11月26日（木）",
         isoDate: "2026-11-26",
         members: [
@@ -241,7 +240,7 @@ const SESSION_PREVIEW_DATA: Record<string, SessionPreviewData> = {
         ],
       },
       {
-        tag: "本会④",
+        tag: "本会⑤",
         date: "11月30日（月）",
         isoDate: "2026-11-30",
         members: [
@@ -316,7 +315,7 @@ const SESSION_PREVIEW_DATA: Record<string, SessionPreviewData> = {
         ],
       },
       {
-        tag: "本会⑤",
+        tag: "本会⑥",
         date: "12月1日（火）",
         isoDate: "2026-12-01",
         members: [
@@ -496,6 +495,16 @@ const SESSION_PREVIEW_DATA: Record<string, SessionPreviewData> = {
         type: "発議",
         no: "第8号",
         title: "福津市議会の解散に関する決議",
+      },
+      {
+        type: "発議",
+        no: "第9号",
+        title: "香害による健康被害の解決等を求める意見書の提出について",
+      },
+      {
+        type: "発議",
+        no: "第10号",
+        title: "衆議院の比例代表定数31の削減に反対する意見書の提出について",
       },
     ],
     sources: [

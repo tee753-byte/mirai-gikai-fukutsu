@@ -6,8 +6,8 @@
  *   https://www.city.fukutsu.lg.jp/material/files/group/20/ippansitumon080820.pdf
  *   （文字データの入っていないPDFのため、画面で読んで書き写した。数字は半角にそろえた）
  *
- * 【この会期の掲載状態】質問のみ。市側の答弁は会議録の公開（令和8年12月ごろの見込み）
- * を待つ。公開されたら answer_summary 等を埋め、build-transcripts.ts でやり取り全文を作る。
+ * 【この会期の掲載状態】質問のみ。会議録は公式サイトで公開済み。
+ * 内容を確認してから answer_summary 等を埋め、build-transcripts.ts でやり取り全文を作る。
  *
  * 録画リンクは attendance-recordings-data.ts の "r8-9" に置いている。
  *
@@ -23,7 +23,7 @@ export const R8_9_SOURCE_URL =
 /** 定例会の slug。data.ts の councilSessions と一致させること */
 export const R8_9_SESSION_SLUG = "r8-9";
 
-/** 答弁が未公開の間の空欄 */
+/** 答弁を確認・反映するまでの空欄 */
 const NO_ANSWER = {
   answer_summary: "",
   answerer_role: "",

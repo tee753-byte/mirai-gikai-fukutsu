@@ -94,7 +94,7 @@ export function contractSystemNote(o: { hasMinutes: boolean }): string {
 
   const due = o.hasMinutes
     ? ""
-    : "\n\n市長が議会で述べた提案理由の説明は、会議録が公開されてから追加します。";
+    : "\n\n市長が議会で述べた提案理由の説明は、会議録の内容を確認してから追加します。";
 
   return `${why}\n\n${noReason}${due}`;
 }

@@ -5,6 +5,7 @@ import {
   formatSessionPeriod,
   groupSessionsByYear,
 } from "../../shared/utils/group-sessions-by-year";
+import { sessionCoverageLabel } from "../../shared/utils/session-coverage";
 
 interface SessionListProps {
   sessions: CouncilSession[];
@@ -12,26 +13,6 @@ interface SessionListProps {
   summaries?: Record<string, SessionSummary>;
   /** どこまで資料を反映できているかを会期ごとに出すか */
   showCoverage?: boolean;
-}
-
-/**
- * その会期がどこまで反映済みかの一文。
- *
- * 資料は3段階で出てくる。議決結果は会期の直後、会議録はおよそ2〜3か月後、
- * 議員別の賛否が載る市議会だよりはおよそ2か月後である。
- * そのため直近の会期は必ず「議決結果まで」の状態になり、そのあと
- * 「会議録まで」を経て「賛否まで」に揃う。
- * 完成度の違いを隠して並べると読み手が誤解するので、カードに明示する。
- *
- * 会議録が入ると討論と提案理由の説明が読めるようになるため、
- * 「討論は会議録の公開後に追加します」のままにしておくと事実と食い違う。
- */
-function coverageLabel(summary: SessionSummary): string {
-  if (summary.hasMemberVotes) return "会議録と議員別の賛否まで反映済み";
-  if (summary.hasMinutes) {
-    return "会議録まで反映済み。議員別の賛否は、市議会だよりの公開後に追加します";
-  }
-  return "議決結果まで掲載。討論と議員別の賛否は、会議録と市議会だよりの公開後に追加します";
 }
 
 export function SessionList({
@@ -84,7 +65,7 @@ export function SessionList({
                       )}
                       {showCoverage && summary && (
                         <span className="text-xs text-mirai-text-secondary">
-                          {coverageLabel(summary)}
+                          {sessionCoverageLabel(summary)}
                         </span>
                       )}
                     </div>

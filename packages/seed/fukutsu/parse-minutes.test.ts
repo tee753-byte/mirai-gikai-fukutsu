@@ -171,6 +171,21 @@ describe("splitGeneralQuestions", () => {
 `;
     expect(splitGeneralQuestions(parseMinutes(debateDay))).toEqual([]);
   });
+
+  it("日程開始前の前日発言訂正を、最初の質問者に含めない", () => {
+    const withCorrection = `○議長（髙山賢二）　昨日の発言訂正を許可します。中村晶代議員。
+◆１１番（中村晶代）　昨日の一般質問を訂正します。
+○議長（髙山賢二）　日程第１、一般質問を引き続き行います。
+◆４番（岩下豊）　通告に基づき質問します。
+◎市長（福井崇郎）　お答えします。
+○議長（髙山賢二）　以上で、岩下議員の一般質問を終わります。`;
+    const result = splitGeneralQuestions(parseMinutes(withCorrection));
+    expect(result).toHaveLength(1);
+    expect(result[0].questionerName).toBe("岩下豊");
+    expect(result[0].speeches.some((s) => s.speakerName === "中村晶代")).toBe(
+      false
+    );
+  });
 });
 
 describe("splitSokatsuShitsugi", () => {

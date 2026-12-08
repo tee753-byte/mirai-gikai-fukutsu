@@ -228,7 +228,7 @@ export const FUKUTSU_SESSIONS: FukutsuSession[] = [
     submittedAt: submittedAtR8_6,
   },
   {
-    // 速報（第1段階）。議決結果は市の議決結果一覧PDFから。会議録・議員別の賛否はまだ無い
+    // 議決結果は市の一覧PDF、議員別賛否は議会だより87号から。会議録は未反映
     slug: R8_9_SESSION_SLUG,
     label: "r8-9",
     // biome-ignore lint/suspicious/noExplicitAny: 同上
@@ -245,9 +245,17 @@ export const FUKUTSU_SESSIONS: FukutsuSession[] = [
         label: "議決結果一覧（PDF・福津市公式）",
         url: R8_9_KETSUGI_PDF_URL,
       },
+      {
+        label: "議会だより87号の賛否表（PDF・福津市公式）",
+        url: "https://www.city.fukutsu.lg.jp/material/files/group/20/06-07Pgikaidayori87.pdf",
+      },
+      {
+        label: "9月定例会の会議録（本文は当サイト未反映・福津市議会公式）",
+        url: "https://ssp.kaigiroku.net/tenant/fukutsu/MinuteSchedule.html?tenant_id=560&council_id=124&view_years=2026",
+      },
     ],
     hasMinutes: false,
-    hasMemberVotes: false,
+    hasMemberVotes: true,
     decidedAt: decidedAtR8_9,
     submittedAt: submittedAtR8_9,
   },
