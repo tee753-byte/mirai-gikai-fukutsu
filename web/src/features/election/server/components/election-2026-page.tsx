@@ -4,7 +4,6 @@ import { siteConfig } from "@/config/site.config";
 import { COUNCIL_HISTORY_SOURCE } from "../../shared/council-history";
 import {
   ELECTION_2026,
-  ELECTION_2026_CHECKED_DATE,
   PAST_RESULTS_SOURCE_URL,
   todayInJapan,
 } from "../../shared/election-2026";
@@ -99,11 +98,14 @@ export function Election2026Page() {
               </div>
             ))}
           </dl>
-          <p className="mt-4 text-xs leading-relaxed text-mirai-text-secondary">
-            告示日・投票日・定数は、福津市選挙管理委員会の発表によります（
-            {ELECTION_2026_CHECKED_DATE}
-            確認）。期日前投票の期間は、告示日の翌日から投票日の前日までです。日程が変わった場合は、市の発表にあわせて直します。
-            <br />
+          <p className="mt-4 rounded-lg border border-mirai-border bg-mirai-surface-light px-3 py-2 text-sm leading-relaxed text-mirai-text-secondary">
+            12月8日に福津市議会が自主解散しました。告示12月20日・投票12月27日は市の案内どおりです。新議員の任期は投票日の12月27日から始まります（
+            <ExtLink href="https://laws.e-gov.go.jp/law/325AC1000000100">
+              公職選挙法第258条
+            </ExtLink>
+            ）。
+          </p>
+          <p className="mt-2 text-xs leading-relaxed text-mirai-text-secondary">
             出典：
             <ExtLink href={ELECTION_2026.sourceUrl}>
               福津市「福津市議会議員一般選挙」
@@ -152,7 +154,7 @@ export function Election2026Page() {
           </ul>
         </Section>
 
-        <Section id="sources" title="出典と更新履歴">
+        <Section id="sources" title="出典">
           <p className="text-xs leading-relaxed text-mirai-text-secondary">
             投票率：福津市「
             <ExtLink href={PAST_RESULTS_SOURCE_URL}>
@@ -168,15 +170,6 @@ export function Election2026Page() {
             </ExtLink>
             （2026年11月16日確認）。
           </p>
-          <h3 className="mt-4 text-sm font-bold text-mirai-text">
-            作成・更新履歴
-          </h3>
-          <ul className="mt-1 text-xs leading-relaxed text-mirai-text-secondary">
-            <li>
-              2026年11月18日　原案作成（日程・投票の方法・候補者の情報・議会での記録・過去の投票率）
-            </li>
-            <li>2026年12月8日　自主解散の注記と案内帯を追加</li>
-          </ul>
           <p className="mt-4 text-xs leading-relaxed text-mirai-text-secondary">
             数字の誤りに気づいたら、
             <ExtLink href={siteConfig.operator.contactUrl}>

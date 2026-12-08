@@ -2,10 +2,11 @@ import { ChevronDown, ChevronRight } from "lucide-react";
 import Link from "next/link";
 import {
   COUNCIL_MEMBER_PROFILES,
-  MEMBER_PROFILE_SOURCE_DATE,
+  MEMBER_ROSTER_URL,
 } from "@/features/council-members/shared/member-profiles";
 import { ELECTION_2026 } from "../../shared/election-2026";
 import {
+  ExtLink,
   FOLD_CHEVRON_CLASS,
   FOLD_CONTENT_CLASS,
   FOLD_DETAILS_CLASS,
@@ -36,11 +37,8 @@ export function MemberRecordsList() {
   return (
     <div>
       <p className="text-sm leading-relaxed text-mirai-text-secondary">
-        令和5年1月24日からの任期に在籍した議員{members.length}
-        人について、このサイトに載せている一般質問・登壇の記録を見られます。どの議員も同じ基準で載せています。
-      </p>
-      <p className="mt-2 rounded-lg border border-mirai-border bg-mirai-surface-light px-3 py-2 text-xs leading-relaxed text-mirai-text-secondary">
-        ※福津市議会は2026年12月8日に自主解散しました。以下は解散前の議員名簿にもとづく在任中の記録です。解散の議決結果は、市議会の公式発表を確認してから出典を追記します。
+        解散前の議員{members.length}
+        人の一般質問・登壇記録を、全員同じ基準で載せています。
       </p>
       <p className="mt-2 text-sm leading-relaxed text-mirai-text-secondary">
         載せている記録は{RECORDS_THROUGH_LABEL}
@@ -48,13 +46,14 @@ export function MemberRecordsList() {
       </p>
       {members.length !== ELECTION_2026.seats && (
         <p className="mt-2 text-xs leading-relaxed text-mirai-text-secondary">
-          議員の定数は{ELECTION_2026.seats}
-          人ですが、解散前の市の議員名簿（{MEMBER_PROFILE_SOURCE_DATE}
-          更新）に載っていた議員は{members.length}人です。
+          定数{ELECTION_2026.seats}人に対し、解散前は欠員
+          {ELECTION_2026.seats - members.length}人。市の
+          <ExtLink href={MEMBER_ROSTER_URL}>議員名簿</ExtLink>
+          （2026年8月10日更新）でも{members.length}人です。
         </p>
       )}
       <p className="mt-2 text-xs leading-relaxed text-mirai-text-secondary">
-        この一覧は、解散前の議員名簿にもとづくもので、今回の選挙に立候補するかどうかとは関係ありません。五十音順に並べています。
+        立候補予定者の一覧ではありません。五十音順です。
       </p>
       {/*
         一覧は折りたたんでおく。告示前に現職だけが大きく並ぶと露出の差に見えるうえ、

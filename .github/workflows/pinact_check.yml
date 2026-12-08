@@ -5,7 +5,7 @@ on:
     paths:
       - '.github/workflows/**'
   push:
-    branches: [main, develop]
+    branches: [main, develop, fukutsu/develop]
     paths:
       - '.github/workflows/**'
 
