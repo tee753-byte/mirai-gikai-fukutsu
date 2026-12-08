@@ -117,5 +117,4 @@ export const PAST_RESULTS_SOURCE_URL =
 export const PRE_ANNOUNCEMENT_MEDIA_LINK = {
   label: "選挙ドットコム「福津市議会議員選挙」",
   url: "https://go2senkyo.com/local/senkyo/26009",
-  checkedDate: "2026年11月18日",
 } as const;
