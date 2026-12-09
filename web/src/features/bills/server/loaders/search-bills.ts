@@ -1,3 +1,4 @@
+import "server-only";
 import { unstable_cache } from "next/cache";
 import type { DifficultyLevelEnum } from "@/features/bill-difficulty/shared/types";
 import { CACHE_TAGS } from "@/lib/cache-tags";
@@ -5,6 +6,10 @@ import type { BillWithContent } from "../../shared/types";
 import { findTagsByBillIds } from "../repositories/bill-repository";
 import { findSearchableBills } from "../repositories/bill-search-repository";
 import { attachVoteCounts } from "../repositories/bill-vote-repository";
+import {
+  decodeSearchCache,
+  encodeSearchCache,
+} from "../utils/search-cache-codec";
 
 export type BillSearchFilters = {
   /** 検索キーワード。空文字なら絞り込まない */
@@ -98,7 +103,9 @@ export async function searchBills(
   filters: BillSearchFilters,
   difficultyLevel: DifficultyLevelEnum
 ): Promise<BillSearchResult> {
-  const all = await _getCachedSearchableBills(difficultyLevel);
+  const all = decodeSearchCache<SearchableBill[]>(
+    await _getCachedSearchableBills(difficultyLevel)
+  );
   const keywords = toKeywords(filters.keyword);
 
   const bills = all.filter((bill) => {
@@ -140,9 +147,9 @@ export async function searchBills(
 }
 
 const _getCachedSearchableBills = unstable_cache(
-  async (difficultyLevel: DifficultyLevelEnum): Promise<SearchableBill[]> => {
+  async (difficultyLevel: DifficultyLevelEnum): Promise<string> => {
     const data = await findSearchableBills();
-    if (data.length === 0) return [];
+    if (data.length === 0) return encodeSearchCache([]);
 
     const billIds = data.map((item) => item.id);
     const tagsByBillId = await findTagsByBillIds(billIds);
@@ -172,9 +179,9 @@ const _getCachedSearchableBills = unstable_cache(
       };
     }) as SearchableBill[];
 
-    return (await attachVoteCounts(billsWithContent)) as SearchableBill[];
+    return encodeSearchCache(await attachVoteCounts(billsWithContent));
   },
-  ["searchable-bills"],
+  ["searchable-bills-compressed"],
   {
     revalidate: 600,
     tags: [CACHE_TAGS.BILLS],
