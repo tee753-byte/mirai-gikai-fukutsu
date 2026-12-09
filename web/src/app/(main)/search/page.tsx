@@ -13,6 +13,11 @@ import {
 } from "@/features/bills/shared/utils/bill-type";
 import { QuestionSearchResultCard } from "@/features/general-questions/server/components/question-search-result-card";
 import { searchGeneralQuestions } from "@/features/general-questions/server/loaders/search-general-questions";
+import { SearchPagination } from "@/features/search/server/components/search-pagination";
+import {
+  paginateSearchResults,
+  shouldSearchGeneralQuestions,
+} from "@/features/search/shared/utils/search-pagination";
 
 export const metadata: Metadata = {
   title: "議会の記録を検索",
@@ -48,13 +53,16 @@ export default async function SearchPage({ searchParams }: SearchPageProps) {
   };
 
   const difficultyLevel = await getDifficultyLevel();
+  const showQuestions = shouldSearchGeneralQuestions(filters);
   const [{ bills, totalCount, sessionOptions, tagOptions }, questionResult] =
     await Promise.all([
       searchBills(filters, difficultyLevel),
-      searchGeneralQuestions({
-        keyword: filters.keyword,
-        sessionSlug: filters.sessionSlug,
-      }),
+      showQuestions
+        ? searchGeneralQuestions({
+            keyword: filters.keyword,
+            sessionSlug: filters.sessionSlug,
+          })
+        : { questions: [], totalCount: 0 },
     ]);
 
   const hasFilter =
@@ -64,16 +72,22 @@ export default async function SearchPage({ searchParams }: SearchPageProps) {
     filters.result !== "" ||
     filters.tag !== "";
 
-  /*
-   * 一般質問は、種別・議決結果・分野といった議案だけの条件が指定されているときは
-   * 出さない。議案を絞り込んでいるのに一般質問だけ全件並ぶと結果が読めなくなる。
-   */
-  const showQuestions =
-    filters.billType === "" && filters.result === "" && filters.tag === "";
-  const questions = showQuestions ? questionResult.questions : [];
-
-  // キーワードを入れずに開いたときは、議案の一覧だけを出して画面を静かに保つ
-  const listQuestions = filters.keyword !== "" ? questions : [];
+  // 議案専用の条件では、一般質問の取得と表示を省く
+  const listQuestions = questionResult.questions;
+  const billPage = paginateSearchResults(bills, toSingle(params.page));
+  const questionPage = paginateSearchResults(
+    listQuestions,
+    toSingle(params.questionPage)
+  );
+  const pageParams = {
+    q: filters.keyword,
+    session: filters.sessionSlug,
+    type: filters.billType,
+    result: filters.result,
+    tag: filters.tag,
+    page: String(billPage.currentPage),
+    questionPage: String(questionPage.currentPage),
+  };
 
   // 抜粋のどこが検索に当たったのかを示すために、検索語をそのまま渡す
   const searchKeywords = filters.keyword
@@ -206,7 +220,7 @@ export default async function SearchPage({ searchParams }: SearchPageProps) {
           <>
             掲載中の議案
             <span className="font-bold text-mirai-text">{totalCount}件</span>
-            をすべて表示しています。キーワードを入れると一般質問も一緒に探します。
+            から探せます。キーワードを入れると一般質問も一緒に探します。
           </>
         )}
       </p>
@@ -225,10 +239,11 @@ export default async function SearchPage({ searchParams }: SearchPageProps) {
           {bills.length > 0 && (
             <section className="mt-4">
               <h2 className="mb-2 text-sm font-bold text-mirai-text">
-                議案・発議・請願（{bills.length}件）
+                議案・発議・請願（{bills.length}件中 {billPage.start}〜
+                {billPage.end}件）
               </h2>
               <ul className="flex flex-col gap-3">
-                {bills.map((bill) => (
+                {billPage.items.map((bill) => (
                   <li key={bill.id}>
                     <Link href={`/bills/${bill.id}`} className="block">
                       <CompactBillCard bill={bill} />
@@ -241,6 +256,13 @@ export default async function SearchPage({ searchParams }: SearchPageProps) {
                   </li>
                 ))}
               </ul>
+              <SearchPagination
+                params={pageParams}
+                pageParam="page"
+                currentPage={billPage.currentPage}
+                totalPages={billPage.totalPages}
+                label="議案・発議・請願"
+              />
             </section>
           )}
 
@@ -252,10 +274,11 @@ export default async function SearchPage({ searchParams }: SearchPageProps) {
           {listQuestions.length > 0 && (
             <section className="mt-8">
               <h2 className="mb-2 text-sm font-bold text-mirai-text">
-                一般質問（{listQuestions.length}件）
+                一般質問（{listQuestions.length}件中 {questionPage.start}〜
+                {questionPage.end}件）
               </h2>
               <ul className="flex flex-col gap-3">
-                {listQuestions.map((question) => (
+                {questionPage.items.map((question) => (
                   <li key={question.id}>
                     <QuestionSearchResultCard
                       question={question}
@@ -264,6 +287,13 @@ export default async function SearchPage({ searchParams }: SearchPageProps) {
                   </li>
                 ))}
               </ul>
+              <SearchPagination
+                params={pageParams}
+                pageParam="questionPage"
+                currentPage={questionPage.currentPage}
+                totalPages={questionPage.totalPages}
+                label="一般質問"
+              />
             </section>
           )}
         </>
