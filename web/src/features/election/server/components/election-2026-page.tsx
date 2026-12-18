@@ -21,7 +21,7 @@ import { PhaseStatus } from "./phase-status";
 import { TurnoutSection } from "./turnout-section";
 import { VotingSection } from "./voting-section";
 
-export const ELECTION_2026_PAGE_TITLE = "福津市議選2026 投票ガイド";
+export const ELECTION_2026_PAGE_TITLE = "福津市議会議員選挙2026 投票ガイド";
 
 /**
  * 2026年12月の福津市議会議員選挙の特設ページ（投票ガイド）の本体。
