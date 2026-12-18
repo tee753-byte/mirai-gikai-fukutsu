@@ -31,6 +31,9 @@ import { ExtLink, Section } from "./page-parts";
 export function CandidatesSection({ today }: { today: string }) {
   const phase = getElectionPhase(today);
   const kokuji = formatDateWithWeekday(ELECTION_2026.kokujiDate);
+  const hasPublishedCandidates =
+    CANDIDATES_2026_PUBLICATION.publicationStatus === "published" &&
+    CANDIDATES_2026_PUBLICATION.candidates.length > 0;
 
   return (
     <Section
@@ -38,7 +41,9 @@ export function CandidatesSection({ today }: { today: string }) {
       title={
         phase === "before_kokuji"
           ? "立候補が予想される顔ぶれ（参考）"
-          : "立候補者一覧"
+          : hasPublishedCandidates
+            ? "福津市議会議員選挙2026 候補者一覧"
+            : "立候補者情報（掲載準備中）"
       }
     >
       {phase !== "before_kokuji" &&

@@ -32,6 +32,9 @@ export const ELECTION_2026_PAGE_TITLE = "福津市議会議員選挙2026 投票�
  */
 export function Election2026Page() {
   const today = todayInJapan();
+  const hasPublishedCandidates =
+    CANDIDATES_2026_PUBLICATION.publicationStatus === "published" &&
+    CANDIDATES_2026_PUBLICATION.candidates.length > 0;
 
   return (
     <div className="bg-mirai-surface-light pb-12">
@@ -55,7 +58,9 @@ export function Election2026Page() {
                 label:
                   getElectionPhase(today) === "before_kokuji"
                     ? "立候補予定者（参考）"
-                    : "立候補者一覧",
+                    : hasPublishedCandidates
+                      ? "立候補者一覧"
+                      : "候補者情報（準備中）",
               },
               { href: "#records", label: "議会での記録" },
               { href: "#turnout", label: "過去の投票率" },
