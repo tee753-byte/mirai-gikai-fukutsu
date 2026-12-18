@@ -34,14 +34,14 @@ export function ElectionStrip({ pathname }: { pathname: string }) {
   return (
     <Link
       href={ELECTION_PAGE_PATH}
-      className="flex h-8 rounded-b-2xl items-center justify-center gap-1.5 bg-primary-accent px-3 text-xs font-bold text-white transition-opacity hover:opacity-90"
+      className="group flex h-8 rounded-b-2xl items-center justify-center gap-1.5 bg-primary-accent px-3 text-xs font-bold text-white transition-opacity hover:opacity-90 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary-accent"
     >
       <Vote className="h-4 w-4 shrink-0" aria-hidden />
       <span className="sm:hidden">12/27（日）福津市議選</span>
       <span className="hidden sm:inline">
         12月27日（日）は福津市議会議員選挙
       </span>
-      <span className="ml-1 inline-flex items-center gap-0.5 text-sm font-extrabold text-mirai-badge-yellow underline decoration-2 underline-offset-2">
+      <span className="ml-1 inline-flex items-center gap-0.5 rounded-full bg-mirai-badge-yellow px-2.5 py-0.5 text-sm font-extrabold text-primary-accent transition-colors group-hover:bg-mirai-highlight">
         特集を見る
         <ArrowRight className="h-3.5 w-3.5" aria-hidden />
       </span>

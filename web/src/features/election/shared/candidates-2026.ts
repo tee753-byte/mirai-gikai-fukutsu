@@ -2,34 +2,305 @@
  * 2026年市議選の立候補者（告示日に選挙管理委員会が発表したもの）。
  *
  * 告示日（12月20日）より前は空のまま。発表を確認したら、全員を同じ項目で、
- * 発表の順に入れる（設計書4-2）。こちらで項目を足したり、一部の人だけ
- * 情報を増やしたりしない。写真は使わない。
+ * 発表の順に全員を入れる（設計書4-2）。基本情報は全員同じ項目で扱い、
+ * 外部リンクは選挙ドットコムの本人ページに掲載された媒体だけを追加する。
+ * Threadsは例外として、本人のアカウントと確認できたものを追加する。
+ * 写真は使わない。
+ * 候補者を追加するときは、下の publicationStatus を "published" にし、
+ * 出典URL・最終更新日時も同時に記入する。欠けると型チェックで検知できる。
  *
  * 空のあいだは、時期に応じて「告示前」「掲載準備中」の文面を出す
  * （candidates-section.tsx）。
  */
-export type CandidateStatus = "現職" | "新人" | "元職";
+export type CandidateStatus = "前職" | "元職" | "新人";
+type HttpsUrl = `https://${string}`;
+
+/** 上記の掲載基準で確認できた本人の媒体だけを入れる。未確認は省略する。 */
+export type CandidateSocialLinks = Partial<
+  Record<
+    "x" | "instagram" | "facebook" | "threads" | "youtube" | "tiktok" | "line",
+    HttpsUrl
+  >
+>;
 
 export type Candidate2026 = {
+  /** 氏名変更などがあっても変えない一意のID */
+  id: string;
   /** 選管の発表の順（並び順の根拠） */
   order: number;
   name: string;
-  kana: string;
-  age: number;
   status: CandidateStatus;
   /** 所属（党派）。選管の発表どおり。無所属なら "無所属" */
   party: string;
-  occupation: string;
-  /** 現職のとき、このサイトの議員ページのslug（議会での記録へのリンク） */
-  memberSlug?: string;
-  /** 本人の公式サイト。全員同じ手順で確認できたものだけ。未確認は null */
-  officialUrl: string | null;
+  /** 本人の公式サイトと選挙ドットコムの本人ページは別に管理する */
+  officialUrl?: HttpsUrl;
+  electionDotComUrl?: HttpsUrl;
+  socialLinks?: CandidateSocialLinks;
+  /** 上記以外の公式媒体。例：note。媒体名とURLを対で登録する */
+  otherLinks?: { name: string; url: HttpsUrl }[];
 };
 
-/** 発表を確認した日（告示日以降に入れる） */
-export const CANDIDATES_2026_CHECKED_DATE: string | null = null;
+/** 告示前の参考情報。正式な立候補者データとは分けて管理する。 */
+export type ProspectiveCandidate2026 = Omit<
+  Candidate2026,
+  "party" | "status"
+> & {
+  party?: string;
+  status?: CandidateStatus;
+};
 
-/** 出典（選管の発表ページ）。告示日以降に入れる */
-export const CANDIDATES_2026_SOURCE_URL: string | null = null;
+/** 選挙ドットコムの「予想される顔ぶれ」（2026年12月18日確認）。五十音順。 */
+export const PROSPECTIVE_CANDIDATES_2026: ProspectiveCandidate2026[] = [
+  {
+    id: "ishida-manami",
+    order: 1,
+    name: "石田 まなみ",
+    party: "社会民主党",
+    status: "前職",
+    electionDotComUrl: "https://go2senkyo.com/seijika/168501",
+    socialLinks: {
+      facebook: "https://www.facebook.com/manami.51016",
+      x: "https://x.com/manami51016",
+      line: "https://line.me/R/ti/p/@492dbcqu",
+      instagram: "https://www.instagram.com/manami.ishida1972",
+      tiktok: "https://www.tiktok.com/@manami_ishi",
+      threads: "https://www.threads.com/@manami.ishida1972_yasu",
+    },
+  },
+  {
+    id: "ichiki-noriko",
+    order: 2,
+    name: "一木 のりこ",
+    party: "公明党",
+    status: "新人",
+    electionDotComUrl: "https://go2senkyo.com/seijika/201652",
+    socialLinks: {
+      x: "https://x.com/noriko_ichiki",
+      instagram: "https://www.instagram.com/noriko_ichiki",
+      threads: "https://www.threads.com/@noriko_ichiki",
+    },
+  },
+  {
+    id: "ideguchi-tadanobu",
+    order: 3,
+    name: "いでぐち 忠信",
+    party: "公明党",
+    status: "前職",
+    electionDotComUrl: "https://go2senkyo.com/seijika/186077",
+    socialLinks: {
+      facebook: "https://www.facebook.com/tadanobu.ideguchi1",
+      x: "https://twitter.com/ideguchi_t",
+      instagram: "https://www.instagram.com/ideguchi_t",
+      threads: "https://www.threads.com/@ideguchi_t",
+    },
+  },
+  {
+    id: "iwashita-yutaka",
+    order: 4,
+    name: "岩下 ゆたか",
+    party: "日本共産党",
+    status: "前職",
+    electionDotComUrl: "https://go2senkyo.com/seijika/186083",
+    socialLinks: {
+      facebook: "https://www.facebook.com/yutaka.iwashita.fukutsu",
+      x: "https://x.com/yutaka_iwashita",
+      instagram: "https://www.instagram.com/yutaka.iwashita.fukutsu",
+      threads: "https://www.threads.com/@0615.yutaka",
+    },
+  },
+  {
+    id: "iwawaki-yuki",
+    order: 5,
+    name: "岩脇 ゆき",
+    party: "参政党",
+    status: "新人",
+    electionDotComUrl: "https://go2senkyo.com/seijika/201564",
+  },
+  {
+    id: "oyama-takayuki",
+    order: 6,
+    name: "大山 たかゆき",
+    party: "無所属",
+    status: "前職",
+    electionDotComUrl: "https://go2senkyo.com/seijika/186084",
+    socialLinks: { x: "https://twitter.com/Taka19891116" },
+  },
+  {
+    id: "saeki-miho",
+    order: 7,
+    name: "佐伯 美保",
+    party: "無所属",
+    status: "前職",
+    electionDotComUrl: "https://go2senkyo.com/seijika/186079",
+    officialUrl: "https://saekimiho.com/",
+    socialLinks: {
+      facebook: "https://www.facebook.com/miho.saeki.94",
+      x: "https://x.com/miho_saeki",
+      youtube: "https://www.youtube.com/@saekimiho-2023",
+      instagram: "https://www.instagram.com/miho_saeki_tp",
+      threads: "https://www.threads.com/@miho_saeki_tp",
+    },
+  },
+  {
+    id: "toda-shinichi",
+    order: 8,
+    name: "戸田 進一",
+    party: "日本共産党",
+    status: "前職",
+    electionDotComUrl: "https://go2senkyo.com/seijika/139274",
+    socialLinks: {
+      facebook: "https://www.facebook.com/shinichi.toda.752",
+      instagram: "https://www.instagram.com/todashinichi2026",
+    },
+  },
+  {
+    id: "toyoda-yuji",
+    order: 9,
+    name: "豊田 ゆうじ",
+    party: "無所属",
+    status: "新人",
+    electionDotComUrl: "https://go2senkyo.com/seijika/200879",
+    socialLinks: { instagram: "https://www.instagram.com/yujitoyoda_" },
+  },
+  {
+    id: "nakano-kazumi",
+    order: 10,
+    name: "中野 かずみ",
+    party: "ふくおか市民政治ネットワーク",
+    status: "新人",
+    electionDotComUrl: "https://go2senkyo.com/seijika/201653",
+    socialLinks: {
+      instagram: "https://www.instagram.com/kantyangaiku",
+      threads: "https://www.threads.com/@kantyangaiku",
+    },
+  },
+  {
+    id: "nakamura-kiyotaka",
+    order: 11,
+    name: "中村 きよたか",
+    party: "無所属",
+    status: "前職",
+    electionDotComUrl: "https://go2senkyo.com/seijika/150780",
+    socialLinks: {
+      facebook: "https://www.facebook.com/kiyotaka.nakamura.33",
+      youtube: "https://www.youtube.com/@mr.k.nakamura8631",
+      instagram: "https://www.instagram.com/kiyotaka_nakamura",
+    },
+  },
+  {
+    id: "nagoya-koki",
+    order: 12,
+    name: "なごや 孝樹",
+    party: "無所属",
+    status: "新人",
+    electionDotComUrl: "https://go2senkyo.com/seijika/201575",
+    officialUrl: "https://sites.google.com/view/nagoya-fukutsu/ホーム",
+  },
+  {
+    id: "nishino-ryo",
+    order: 13,
+    name: "西野 りょう",
+    party: "無所属",
+    status: "新人",
+    electionDotComUrl: "https://go2senkyo.com/seijika/201304",
+    socialLinks: {
+      instagram: "https://www.instagram.com/ryo.nishino_fukutsu",
+    },
+  },
+  {
+    id: "noguchi-kentaro",
+    order: 14,
+    name: "のぐち 健太郎",
+    party: "無所属",
+    status: "新人",
+    electionDotComUrl: "https://go2senkyo.com/seijika/199737",
+    socialLinks: {
+      facebook: "https://www.facebook.com/share/1WDjkHt7HJ/",
+      instagram: "https://www.instagram.com/kentaronoguchi",
+      threads: "https://www.threads.com/@kentaronoguchi",
+    },
+  },
+  {
+    id: "hata-hiroshi",
+    order: 15,
+    name: "はた ひろし",
+    party: "無所属",
+    status: "前職",
+    electionDotComUrl: "https://go2senkyo.com/seijika/168510",
+    socialLinks: { facebook: "https://www.facebook.com/hiroshi.hata.33" },
+  },
+  {
+    id: "hamada-takeshi",
+    order: 16,
+    name: "はまだ 孟士",
+    party: "無所属",
+    status: "新人",
+    electionDotComUrl: "https://go2senkyo.com/seijika/201337",
+    socialLinks: {
+      line: "https://line.me/R/ti/p/@500jypsf",
+      instagram: "https://www.instagram.com/politicswithcoffee.20261001",
+    },
+  },
+  {
+    id: "hamachi-katsuji",
+    order: 17,
+    name: "浜地 勝治",
+    party: "無所属",
+    status: "新人",
+    electionDotComUrl: "https://go2senkyo.com/seijika/200577",
+    socialLinks: { x: "https://x.com/katsuji411217" },
+  },
+  {
+    id: "hirakawa-takako",
+    order: 18,
+    name: "平川 たかこ",
+    party: "国民民主党",
+    status: "新人",
+    electionDotComUrl: "https://go2senkyo.com/seijika/199736",
+    socialLinks: {
+      x: "https://x.com/TamiNPNL",
+      line: "https://line.me/R/ti/p/@699duolt",
+    },
+  },
+  {
+    id: "yamamoto-yuhei",
+    order: 19,
+    name: "山本 ゆうへい",
+    party: "無所属",
+    status: "前職",
+    electionDotComUrl: "https://go2senkyo.com/seijika/185859",
+    officialUrl: "https://yamamotoyuhei.com/",
+    socialLinks: {
+      facebook: "https://www.facebook.com/profile.php?id=61597108950765",
+      x: "https://twitter.com/yuhei_y_fukutsu",
+      youtube: "https://www.youtube.com/channel/UCjIZ_H78zhXrv7ULeIt8EOw",
+      instagram: "https://www.instagram.com/yuhei__yamamoto",
+      tiktok: "https://www.tiktok.com/@yuhei__yamamoto",
+      threads: "https://www.threads.com/@yuhei__yamamoto",
+    },
+  },
+];
 
-export const CANDIDATES_2026: Candidate2026[] = [];
+export type CandidatePublication2026 =
+  | {
+      publicationStatus: "preparing";
+      sourceUrl: null;
+      updatedAt: null;
+      candidates: [];
+    }
+  | {
+      publicationStatus: "published";
+      /** 選管の発表ページ */
+      sourceUrl: HttpsUrl;
+      /** 一覧・リンクを最終確認した日時。例: "2026年12月20日 18:00" */
+      updatedAt: string;
+      /** 選管の届出順に全員を登録。リンクがなくても候補者を省略しない */
+      candidates: Candidate2026[];
+    };
+
+export const CANDIDATES_2026_PUBLICATION: CandidatePublication2026 = {
+  publicationStatus: "preparing",
+  sourceUrl: null,
+  updatedAt: null,
+  candidates: [],
+};

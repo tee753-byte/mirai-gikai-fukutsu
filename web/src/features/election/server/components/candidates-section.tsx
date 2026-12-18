@@ -1,14 +1,20 @@
-import { ChevronRight, ExternalLink } from "lucide-react";
-import Link from "next/link";
+import { ExternalLink } from "lucide-react";
+import Image from "next/image";
+import { CandidateFilter } from "../../client/components/candidate-filter";
+import type {
+  Candidate2026,
+  CandidatePublication2026,
+  CandidateSocialLinks,
+  ProspectiveCandidate2026,
+} from "../../shared/candidates-2026";
 import {
-  CANDIDATES_2026,
-  CANDIDATES_2026_CHECKED_DATE,
-  CANDIDATES_2026_SOURCE_URL,
+  CANDIDATES_2026_PUBLICATION,
+  PROSPECTIVE_CANDIDATES_2026,
 } from "../../shared/candidates-2026";
 import {
   ELECTION_2026,
+  ELECTION_DOT_COM_LIST_LINK,
   getElectionPhase,
-  PRE_ANNOUNCEMENT_MEDIA_LINK,
 } from "../../shared/election-2026";
 import { formatDateWithWeekday } from "../../shared/format";
 import { ExtLink, Section } from "./page-parts";
@@ -27,15 +33,34 @@ export function CandidatesSection({ today }: { today: string }) {
   const kokuji = formatDateWithWeekday(ELECTION_2026.kokujiDate);
 
   return (
-    <Section id="candidates" title="候補者の情報">
-      {CANDIDATES_2026.length > 0 ? (
-        <CandidateList />
+    <Section
+      id="candidates"
+      title={
+        phase === "before_kokuji"
+          ? "立候補が予想される顔ぶれ（参考）"
+          : "立候補者一覧"
+      }
+    >
+      {phase !== "before_kokuji" &&
+      CANDIDATES_2026_PUBLICATION.publicationStatus === "published" &&
+      CANDIDATES_2026_PUBLICATION.candidates.length > 0 ? (
+        <CandidateList publication={CANDIDATES_2026_PUBLICATION} />
       ) : phase === "before_kokuji" ? (
         <>
           <p className="text-sm leading-relaxed text-mirai-text-secondary">
             立候補の届出は告示日（{kokuji}
-            ）に行われるため、今の時点では、立候補する人の正式な一覧はありません。告示日からは、ここに選挙管理委員会の発表にもとづく立候補者の一覧を、全員同じ形で載せます。
+            ）に行われます。以下は選挙ドットコムの「予想される顔ぶれ」に掲載された人で、正式な立候補者一覧ではありません。告示後は選挙管理委員会の発表に基づく一覧へ切り替えます。
           </p>
+          <a
+            href={ELECTION_DOT_COM_LIST_LINK.url}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="mt-4 inline-flex min-h-11 items-center gap-2 rounded-lg border border-primary-accent px-4 py-2.5 text-sm font-bold text-primary-accent transition-colors hover:bg-primary-accent hover:text-white focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary-accent"
+          >
+            選挙ドットコム「福津市議会議員選挙」
+            <ExternalLink className="h-4 w-4 shrink-0" aria-hidden />
+          </a>
+          <ProspectiveCandidateList />
           {/*
             市議選で選挙公報が出るかは、市のページで確認できていない（2026-11-18）。
             そのため「出た場合は」の条件つきで予告する
@@ -43,30 +68,6 @@ export function CandidatesSection({ today }: { today: string }) {
           <p className="mt-2 text-sm leading-relaxed text-mirai-text-secondary">
             市が選挙公報を出した場合は、一覧の近くに選挙公報へのリンクも載せます。
           </p>
-          {/* 第三者サイトの内容は写さず、限界を併記して参考リンクを常時表示する */}
-          <div className="mt-6 rounded-lg border border-mirai-border px-4 py-4">
-            <h3 className="text-sm font-bold text-mirai-text">
-              参考：告示前の立候補予定者情報（選挙ドットコム・外部サイト）
-            </h3>
-            <a
-              href={PRE_ANNOUNCEMENT_MEDIA_LINK.url}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="mt-3 inline-flex items-center gap-2 rounded-lg border border-primary-accent px-4 py-2.5 text-sm font-bold text-primary-accent transition-colors hover:bg-primary-accent hover:text-white focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary-accent"
-            >
-              {PRE_ANNOUNCEMENT_MEDIA_LINK.label}
-              <ExternalLink className="h-4 w-4 shrink-0" aria-hidden />
-            </a>
-            <ul className="mt-3 list-disc pl-5 text-xs leading-relaxed text-mirai-text-secondary">
-              <li>
-                このサイトが作った情報ではなく、立候補を予定している人がすべて載っているとは限りません。
-              </li>
-              <li>載っている人が実際に立候補するとは限りません。</li>
-              <li>
-                情報の量や並び順は、そのサイトの運用によるものです。候補者の評価や支持の多さを示すものではありません。
-              </li>
-            </ul>
-          </div>
         </>
       ) : (
         <p className="text-sm leading-relaxed text-mirai-text-secondary">
@@ -77,69 +78,241 @@ export function CandidatesSection({ today }: { today: string }) {
           をご確認ください。
         </p>
       )}
+      {phase !== "before_kokuji" && (
+        <div className="mt-6 rounded-lg border border-mirai-border px-4 py-4">
+          <h3 className="text-sm font-bold text-mirai-text">
+            選挙ドットコム（外部サイト）
+          </h3>
+          <a
+            href={ELECTION_DOT_COM_LIST_LINK.url}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="mt-3 inline-flex min-h-11 items-center gap-2 rounded-lg border border-primary-accent px-4 py-2.5 text-sm font-bold text-primary-accent transition-colors hover:bg-primary-accent hover:text-white focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary-accent"
+          >
+            選挙ドットコムで候補者を見る
+            <ExternalLink className="h-4 w-4 shrink-0" aria-hidden />
+          </a>
+          <p className="mt-3 text-xs leading-relaxed text-mirai-text-secondary">
+            第三者サイトの情報です。候補者の正式な一覧と届出順は、福津市選挙管理委員会の発表をご確認ください。
+          </p>
+        </div>
+      )}
+      <p className="mt-6 border-t border-mirai-border pt-4 text-xs leading-relaxed text-mirai-text-secondary">
+        このサイトの運営者個人は、今回の選挙で候補者の支援活動に関わっています。
+        {phase === "before_kokuji"
+          ? "告示前の参考カードは五十音順で、全員同じ掲載基準を適用します。"
+          : "候補者一覧は選挙管理委員会の届出順に並べ、全員同じ掲載基準を適用します。"}
+        このサイトは選挙管理委員会の公式サイトではありません。
+      </p>
     </Section>
   );
 }
 
-/** 立候補者のカード一覧。全員同じ項目・同じ大きさ。写真は使わない（設計書4-2） */
-function CandidateList() {
-  const candidates = [...CANDIDATES_2026].sort((a, b) => a.order - b.order);
+const SOCIAL_MEDIA: {
+  key: keyof CandidateSocialLinks;
+  name: string;
+  iconPath: string;
+}[] = [
+  { key: "x", name: "X", iconPath: "/icons/sns/icon_x.png" },
+  {
+    key: "instagram",
+    name: "Instagram",
+    iconPath: "/icons/sns/icon_instagram.png",
+  },
+  {
+    key: "facebook",
+    name: "Facebook",
+    iconPath: "/icons/sns/icon_facebook.png",
+  },
+  {
+    key: "threads",
+    name: "Threads",
+    iconPath: "/icons/sns/icon_threads.png",
+  },
+  {
+    key: "youtube",
+    name: "YouTube",
+    iconPath: "/icons/sns/icon_youtube.png",
+  },
+  {
+    key: "tiktok",
+    name: "TikTok",
+    iconPath: "/icons/sns/icon_tiktok.png",
+  },
+  { key: "line", name: "LINE", iconPath: "/icons/sns/icon_line.png" },
+];
+
+function ProspectiveCandidateList() {
+  const people = [...PROSPECTIVE_CANDIDATES_2026].sort(
+    (a, b) => a.order - b.order
+  );
+
+  return (
+    <div>
+      <p className="mt-3 text-xs leading-relaxed text-mirai-text-secondary">
+        {people.length}
+        人を五十音順で掲載しています。選挙ドットコムに載っている人だけの一覧で、立候補予定者全員を示すものではありません。所属・区分は同サイトの掲載内容です。リンクは同サイトの本人ページに載っている媒体と、本人と確認できたThreadsに限ります。
+      </p>
+      <CandidateFilter
+        key="prospective"
+        entries={people.map((person) => ({
+          id: person.id,
+          status: person.status,
+          card: <CandidateCard candidate={person} />,
+        }))}
+      />
+    </div>
+  );
+}
+
+/** 発表順の候補者カード。写真や候補者ごとの色は使わない。 */
+function CandidateList({
+  publication,
+}: {
+  publication: Extract<
+    CandidatePublication2026,
+    { publicationStatus: "published" }
+  >;
+}) {
+  const candidates = [...publication.candidates].sort(
+    (a, b) => a.order - b.order
+  );
 
   return (
     <div>
       <p className="max-w-[680px] text-sm leading-relaxed text-mirai-text-secondary">
-        立候補者{candidates.length}
-        人です。並び順は選挙管理委員会の発表の順で、敬称は略しています。どの人も同じ項目だけを載せています。
+        各候補者の公式ホームページや選挙ドットコムの議員ページ、SNSなどへのリンクを掲載しています。候補者の政策や活動を知るための参考情報としてご活用ください。
       </p>
-      <ul className="mt-4 grid grid-cols-1 gap-3 sm:grid-cols-2 lg:grid-cols-3">
-        {candidates.map((c) => (
-          <li
-            key={c.order}
-            className="flex flex-col rounded-lg border border-mirai-border px-4 py-3"
-          >
-            <p className="text-lg font-bold text-mirai-text">{c.name}</p>
-            <p className="text-xs text-mirai-text-secondary">{c.kana}</p>
-            <dl className="mt-2 grid grid-cols-[auto_1fr] gap-x-3 gap-y-0.5 text-sm">
-              <dt className="text-mirai-text-secondary">年齢</dt>
-              <dd className="text-mirai-text">{c.age}歳</dd>
-              <dt className="text-mirai-text-secondary">区分</dt>
-              <dd className="text-mirai-text">{c.status}</dd>
-              <dt className="text-mirai-text-secondary">所属</dt>
-              <dd className="text-mirai-text">{c.party}</dd>
-              <dt className="text-mirai-text-secondary">職業</dt>
-              <dd className="text-mirai-text">{c.occupation}</dd>
-            </dl>
-            <div className="mt-3 flex flex-col gap-1 text-sm">
-              {c.officialUrl ? (
-                <ExtLink href={c.officialUrl}>本人の公式サイト</ExtLink>
-              ) : (
-                <span className="text-xs text-mirai-text-secondary">
-                  公式サイト：未確認
-                </span>
-              )}
-              {c.memberSlug && (
-                <Link
-                  href={`/questions/members/${encodeURIComponent(c.memberSlug)}`}
-                  className="inline-flex items-center gap-0.5 text-mirai-link underline underline-offset-2"
-                >
-                  解散前の任期の議会での記録
-                  <ChevronRight className="h-4 w-4" aria-hidden />
-                </Link>
-              )}
-            </div>
-          </li>
-        ))}
-      </ul>
-      {CANDIDATES_2026_SOURCE_URL && (
-        <p className="mt-4 text-xs leading-relaxed text-mirai-text-secondary">
-          出典：
-          <ExtLink href={CANDIDATES_2026_SOURCE_URL}>
-            福津市選挙管理委員会の発表
-          </ExtLink>
-          {CANDIDATES_2026_CHECKED_DATE &&
-            `（${CANDIDATES_2026_CHECKED_DATE}確認）`}
-        </p>
-      )}
+      <p className="mt-2 text-xs leading-relaxed text-mirai-text-secondary">
+        立候補者{candidates.length}
+        人を、選挙管理委員会の届出順に掲載しています。リンクは選挙ドットコムの本人ページに載っている媒体と、本人と確認できたThreadsに限ります。掲載は支持・推薦を意味しません。
+      </p>
+      <CandidateFilter
+        key="published"
+        entries={candidates.map((candidate) => ({
+          id: candidate.id,
+          status: candidate.status,
+          card: <CandidateCard candidate={candidate} />,
+        }))}
+      />
+      <p className="mt-5 text-xs leading-relaxed text-mirai-text-secondary">
+        {`最終更新：${publication.updatedAt}`}
+      </p>
     </div>
+  );
+}
+
+function CandidateCard({
+  candidate,
+}: {
+  candidate: Candidate2026 | ProspectiveCandidate2026;
+}) {
+  const socialLinks = SOCIAL_MEDIA.filter(
+    ({ key }) => candidate.socialLinks?.[key]
+  );
+  const hasPrimaryLinks =
+    candidate.officialUrl ||
+    candidate.electionDotComUrl ||
+    candidate.otherLinks?.length;
+
+  return (
+    <li className="flex min-w-0 flex-col rounded-lg border border-mirai-border bg-white px-2 py-2.5 min-[360px]:px-2.5 md:p-5">
+      <article
+        className="min-w-0"
+        aria-labelledby={`candidate-${candidate.id}`}
+      >
+        <h3
+          id={`candidate-${candidate.id}`}
+          className="break-words text-base font-bold leading-snug text-mirai-text md:text-xl"
+        >
+          {candidate.name}
+        </h3>
+        <p className="mt-1 break-words text-xs text-mirai-text-secondary md:text-sm">
+          {candidate.party ?? "所属未確認"} ／{" "}
+          {candidate.status ?? "区分未確認"}
+        </p>
+        {hasPrimaryLinks && (
+          <div className="mt-3 flex min-w-0 flex-col gap-1.5 md:mt-4 md:flex-row md:flex-wrap md:gap-2">
+            {candidate.electionDotComUrl && (
+              <CandidateLink
+                href={candidate.electionDotComUrl}
+                label="選挙ドットコムの議員ページ"
+                mobileLabel="選挙ドットコム"
+                candidateName={candidate.name}
+              />
+            )}
+            {candidate.officialUrl && (
+              <CandidateLink
+                href={candidate.officialUrl}
+                label="公式ホームページ"
+                mobileLabel="公式サイト"
+                candidateName={candidate.name}
+                tone="subtle"
+              />
+            )}
+            {candidate.otherLinks?.map((link) => (
+              <CandidateLink
+                key={`${link.name}-${link.url}`}
+                href={link.url}
+                label={link.name}
+                candidateName={candidate.name}
+              />
+            ))}
+          </div>
+        )}
+        {socialLinks.length > 0 && (
+          <div className="mt-3 flex flex-wrap gap-1 md:mt-4 md:gap-2">
+            {socialLinks.map(({ key, name, iconPath }) => (
+              <a
+                key={key}
+                href={candidate.socialLinks?.[key]}
+                target="_blank"
+                rel="noopener noreferrer"
+                aria-label={`${candidate.name}の${name}（外部サイト）`}
+                title={`${candidate.name}の${name}`}
+                className="inline-flex size-11 items-center justify-center rounded-lg border border-mirai-border text-sm text-mirai-text transition-colors hover:border-primary-accent hover:bg-mirai-surface focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary-accent md:h-auto md:w-auto md:gap-2 md:px-3 md:py-2"
+              >
+                <Image src={iconPath} alt="" width={20} height={20} />
+                <span className="hidden md:inline">{name}</span>
+                <ExternalLink
+                  className="hidden h-3.5 w-3.5 md:block"
+                  aria-hidden
+                />
+              </a>
+            ))}
+          </div>
+        )}
+      </article>
+    </li>
+  );
+}
+
+function CandidateLink({
+  href,
+  label,
+  mobileLabel,
+  candidateName,
+  tone = "default",
+}: {
+  href: string;
+  label: string;
+  mobileLabel?: string;
+  candidateName: string;
+  tone?: "default" | "subtle";
+}) {
+  return (
+    <a
+      href={href}
+      target="_blank"
+      rel="noopener noreferrer"
+      aria-label={`${candidateName}の${label}（外部サイト）`}
+      className={`inline-flex min-h-11 min-w-0 items-center justify-center gap-2 rounded-lg border px-2 py-2 text-center text-xs font-bold leading-tight transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 md:px-4 md:text-sm ${tone === "subtle" ? "border-election-official-border bg-election-official-bg text-election-official-text hover:bg-election-official-hover focus-visible:outline-election-official-text" : "border-primary-accent bg-mirai-surface text-primary-accent hover:bg-mirai-surface-light focus-visible:outline-primary-accent"}`}
+    >
+      <span className="min-w-0 break-words md:hidden">
+        {mobileLabel ?? label}
+      </span>
+      <span className="hidden md:inline">{label}</span>
+      <ExternalLink className="hidden h-4 w-4 shrink-0 md:block" aria-hidden />
+    </a>
   );
 }

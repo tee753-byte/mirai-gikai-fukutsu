@@ -1,10 +1,15 @@
 import { Info } from "lucide-react";
 import Link from "next/link";
 import { siteConfig } from "@/config/site.config";
+import { MEMBER_ROSTER_URL } from "@/features/council-members/shared/member-profiles";
+import { CANDIDATES_2026_PUBLICATION } from "../../shared/candidates-2026";
 import { COUNCIL_HISTORY_SOURCE } from "../../shared/council-history";
 import {
   ELECTION_2026,
+  ELECTION_DOT_COM_LIST_LINK,
+  getElectionPhase,
   PAST_RESULTS_SOURCE_URL,
+  POLLING_PLACES_SOURCE_URL,
   todayInJapan,
 } from "../../shared/election-2026";
 import { formatDateWithWeekday } from "../../shared/format";
@@ -45,7 +50,13 @@ export function Election2026Page() {
           <div className="mt-5 grid grid-cols-2 gap-2 sm:max-w-[760px] sm:grid-cols-4">
             {[
               { href: "#voting", label: "投票の方法を見る" },
-              { href: "#candidates", label: "候補者の情報" },
+              {
+                href: "#candidates",
+                label:
+                  getElectionPhase(today) === "before_kokuji"
+                    ? "立候補予定者（参考）"
+                    : "立候補者一覧",
+              },
               { href: "#records", label: "議会での記録" },
               { href: "#turnout", label: "過去の投票率" },
             ].map((b) => (
@@ -99,17 +110,7 @@ export function Election2026Page() {
             ))}
           </dl>
           <p className="mt-4 rounded-lg border border-mirai-border bg-mirai-surface-light px-3 py-2 text-sm leading-relaxed text-mirai-text-secondary">
-            12月8日に福津市議会が自主解散しました。告示12月20日・投票12月27日は市の案内どおりです。新議員の任期は投票日の12月27日から始まります（
-            <ExtLink href="https://laws.e-gov.go.jp/law/325AC1000000100">
-              公職選挙法第258条
-            </ExtLink>
-            ）。
-          </p>
-          <p className="mt-2 text-xs leading-relaxed text-mirai-text-secondary">
-            出典：
-            <ExtLink href={ELECTION_2026.sourceUrl}>
-              福津市「福津市議会議員一般選挙」
-            </ExtLink>
+            12月8日に福津市議会が自主解散しました。告示12月20日・投票12月27日は市の案内どおりです。新議員の任期は投票日の12月27日から始まります。
           </p>
         </Section>
 
@@ -155,7 +156,55 @@ export function Election2026Page() {
         </Section>
 
         <Section id="sources" title="出典">
-          <p className="text-xs leading-relaxed text-mirai-text-secondary">
+          <ul className="space-y-2 text-xs leading-relaxed text-mirai-text-secondary">
+            <li>
+              日程・期日前投票・開票：
+              <ExtLink href={ELECTION_2026.sourceUrl}>
+                福津市「福津市議会議員一般選挙」
+              </ExtLink>
+            </li>
+            <li>
+              解散後の議員の任期：
+              <ExtLink href="https://laws.e-gov.go.jp/law/325AC1000000100">
+                公職選挙法第258条
+              </ExtLink>
+            </li>
+            <li>
+              投票日の投票所：
+              <ExtLink href={POLLING_PLACES_SOURCE_URL}>
+                福津市「投票区と投票所一覧」
+              </ExtLink>
+            </li>
+            <li>
+              {getElectionPhase(today) === "before_kokuji"
+                ? "立候補が予想される顔ぶれ："
+                : "立候補者："}
+              {getElectionPhase(today) !== "before_kokuji" &&
+              CANDIDATES_2026_PUBLICATION.publicationStatus === "published" &&
+              CANDIDATES_2026_PUBLICATION.candidates.length > 0 ? (
+                <ExtLink href={CANDIDATES_2026_PUBLICATION.sourceUrl}>
+                  福津市選挙管理委員会の発表
+                </ExtLink>
+              ) : getElectionPhase(today) === "before_kokuji" ? (
+                <>
+                  <ExtLink href={ELECTION_DOT_COM_LIST_LINK.url}>
+                    選挙ドットコム「福津市議会議員選挙」
+                  </ExtLink>
+                  （2026年12月18日確認）
+                </>
+              ) : (
+                <ExtLink href={ELECTION_2026.sourceUrl}>
+                  福津市選挙管理委員会のページ
+                </ExtLink>
+              )}
+            </li>
+            <li>
+              解散前の議員数：
+              <ExtLink href={MEMBER_ROSTER_URL}>福津市議会「議員名簿」</ExtLink>
+              （2026年8月10日更新）
+            </li>
+          </ul>
+          <p className="mt-2 text-xs leading-relaxed text-mirai-text-secondary">
             投票率：福津市「
             <ExtLink href={PAST_RESULTS_SOURCE_URL}>
               過去の開票結果（令和3年以降）

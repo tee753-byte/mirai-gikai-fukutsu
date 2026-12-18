@@ -2,7 +2,6 @@ import { Info } from "lucide-react";
 import {
   EARLY_VOTING_HOURS,
   EARLY_VOTING_PLACES,
-  EARLY_VOTING_SOURCE_URL,
   POLLING_PLACES_SOURCE_URL,
 } from "../../shared/election-2026";
 import { ExtLink, Section } from "./page-parts";
@@ -39,25 +38,15 @@ export function VotingSection() {
       <p className="mt-2 text-sm leading-relaxed text-mirai-text-secondary">
         期日前投票には、ふくつミニバスを無料で利用できます。行きは入場券を提示し、帰りは投票所で受け取る乗車券を使います。
       </p>
-      <p className="mt-2 text-xs leading-relaxed text-mirai-text-secondary">
-        出典：
-        <ExtLink href={EARLY_VOTING_SOURCE_URL}>
-          福津市「福津市議会議員一般選挙」
-        </ExtLink>
-      </p>
       <h3 className="mt-5 text-sm font-bold text-mirai-text">開票</h3>
       <p className="mt-1 text-sm leading-relaxed text-mirai-text-secondary">
         12月27日（日）21時から、ふくとぴあ健康プラザで行われます。
       </p>
       <h3 className="mt-5 text-sm font-bold text-mirai-text">投票日の投票所</h3>
       <p className="mt-1 text-sm leading-relaxed text-mirai-text-secondary">
-        住んでいる地域で決まっています。郵送される入場券に書かれているほか、市の一覧でも確かめられます。
-      </p>
-      <p className="mt-2 text-xs leading-relaxed text-mirai-text-secondary">
-        出典：
-        <ExtLink href={POLLING_PLACES_SOURCE_URL}>
-          福津市「投票区と投票所一覧」
-        </ExtLink>
+        住んでいる地域で決まっています。郵送される入場券に書かれているほか、
+        <ExtLink href={POLLING_PLACES_SOURCE_URL}>市の投票所一覧</ExtLink>
+        でも確かめられます。
       </p>
     </Section>
   );
