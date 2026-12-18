@@ -114,6 +114,13 @@ export function Election2026Page() {
               </div>
             ))}
           </dl>
+          <div className="mt-4 space-y-1 rounded-lg border border-mirai-info-blue bg-mirai-surface-grouped px-3 py-3 text-sm leading-relaxed text-mirai-text-secondary">
+            <p>期日前投票：12月21日（月）〜12月26日（土）8:30〜20:00</p>
+            <p>
+              会場：福津市役所別館1階大ホール／津屋崎郷づくり交流センター大会議室（市内のどちらの会場でも投票できます）
+            </p>
+            <p>入場券が届いていない・忘れたときも投票できます</p>
+          </div>
           <p className="mt-4 rounded-lg border border-mirai-border bg-mirai-surface-light px-3 py-2 text-sm leading-relaxed text-mirai-text-secondary">
             12月8日に福津市議会が自主解散しました。告示12月20日・投票12月27日は市の案内どおりです。新議員の任期は投票日の12月27日から始まります。
           </p>

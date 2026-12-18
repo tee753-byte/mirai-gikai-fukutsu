@@ -73,6 +73,10 @@ export function CandidatesSection({ today }: { today: string }) {
           <p className="mt-2 text-sm leading-relaxed text-mirai-text-secondary">
             市が選挙公報を出した場合は、一覧の近くに選挙公報へのリンクも載せます。
           </p>
+          <p className="mt-3 text-xs leading-relaxed text-mirai-text-secondary">
+            {PROSPECTIVE_CANDIDATES_2026.length}
+            人を五十音順で掲載しています。選挙ドットコムに載っている人だけの一覧で、立候補予定者全員を示すものではありません。所属・区分は同サイトの掲載内容です。リンクは同サイトの本人ページに載っている媒体と、本人と確認できたThreadsに限ります。
+          </p>
         </>
       ) : (
         <p className="text-sm leading-relaxed text-mirai-text-secondary">
@@ -153,20 +157,14 @@ function ProspectiveCandidateList() {
   );
 
   return (
-    <div>
-      <p className="mt-3 text-xs leading-relaxed text-mirai-text-secondary">
-        {people.length}
-        人を五十音順で掲載しています。選挙ドットコムに載っている人だけの一覧で、立候補予定者全員を示すものではありません。所属・区分は同サイトの掲載内容です。リンクは同サイトの本人ページに載っている媒体と、本人と確認できたThreadsに限ります。
-      </p>
-      <CandidateFilter
-        key="prospective"
-        entries={people.map((person) => ({
-          id: person.id,
-          status: person.status,
-          card: <CandidateCard candidate={person} />,
-        }))}
-      />
-    </div>
+    <CandidateFilter
+      key="prospective"
+      entries={people.map((person) => ({
+        id: person.id,
+        status: person.status,
+        card: <CandidateCard candidate={person} />,
+      }))}
+    />
   );
 }
 
