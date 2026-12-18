@@ -1,9 +1,5 @@
-import {
-  COUNCIL_HISTORY_SOURCE,
-  PAST_COUNCIL_TURNOUT,
-} from "../../shared/council-history";
+import { PAST_COUNCIL_TURNOUT } from "../../shared/council-history";
 import type { ElectionSummary } from "../../shared/turnout-data";
-import { ExtLink } from "./page-parts";
 
 type Props = {
   /** 市の開票結果から取った直近の市議選（2022年12月） */
@@ -142,11 +138,7 @@ export function CouncilTurnoutHistory({ lastCouncil }: Props) {
         })}
       </svg>
       <p className="mt-2 text-xs leading-relaxed text-mirai-text-secondary">
-        横軸は投票した時期の間隔どおりです。2019年1月までは、
-        <ExtLink href={COUNCIL_HISTORY_SOURCE.url}>
-          {COUNCIL_HISTORY_SOURCE.label}
-        </ExtLink>
-        の値です（小数第1位まで。市の開票結果ページには2021年より前の結果が載っていないため）。2022年12月は市の開票結果の値です。
+        横軸は投票した時期の間隔どおりです。2019年1月までは議会だよりの値（小数第1位まで）、2022年12月は市の開票結果の値です。資料へのリンクはページ下部の出典にまとめています。
       </p>
     </div>
   );

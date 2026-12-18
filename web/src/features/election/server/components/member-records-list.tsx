@@ -1,12 +1,8 @@
 import { ChevronDown, ChevronRight } from "lucide-react";
 import Link from "next/link";
-import {
-  COUNCIL_MEMBER_PROFILES,
-  MEMBER_ROSTER_URL,
-} from "@/features/council-members/shared/member-profiles";
+import { COUNCIL_MEMBER_PROFILES } from "@/features/council-members/shared/member-profiles";
 import { ELECTION_2026 } from "../../shared/election-2026";
 import {
-  ExtLink,
   FOLD_CHEVRON_CLASS,
   FOLD_CONTENT_CLASS,
   FOLD_DETAILS_CLASS,
@@ -47,9 +43,8 @@ export function MemberRecordsList() {
       {members.length !== ELECTION_2026.seats && (
         <p className="mt-2 text-xs leading-relaxed text-mirai-text-secondary">
           定数{ELECTION_2026.seats}人に対し、解散前は欠員
-          {ELECTION_2026.seats - members.length}人。市の
-          <ExtLink href={MEMBER_ROSTER_URL}>議員名簿</ExtLink>
-          （2026年8月10日更新）でも{members.length}人です。
+          {ELECTION_2026.seats - members.length}
+          人。市の議員名簿（2026年8月10日更新）でも{members.length}人です。
         </p>
       )}
       <p className="mt-2 text-xs leading-relaxed text-mirai-text-secondary">

@@ -117,6 +117,12 @@
   --color-election-house: #1baf7a;
   --color-election-upper-house: #c98a00;
 
+  /* 選挙特集ページの候補者カードにある公式ホームページへのリンク */
+  --color-election-official-bg: #eef3f7;
+  --color-election-official-border: #8ca5b8;
+  --color-election-official-text: #36566f;
+  --color-election-official-hover: #e1eaf1;
+
   /* 議案ステータス
      可決・否決が一目で見分けられるよう、結果ごとに色相を変えている。
      背景色はどれも淡くして、カード全体の落ち着いた見た目を壊さない */

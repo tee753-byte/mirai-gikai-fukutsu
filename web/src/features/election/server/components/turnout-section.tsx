@@ -1,7 +1,4 @@
-import {
-  COUNCIL_2019_AGE_RATES,
-  COUNCIL_HISTORY_SOURCE,
-} from "../../shared/council-history";
+import { COUNCIL_2019_AGE_RATES } from "../../shared/council-history";
 import { shortElectionLabel } from "../../shared/format";
 import {
   AGE_GROUPS,
@@ -11,7 +8,7 @@ import {
 } from "../../shared/turnout-data";
 import { turnoutRate } from "../../shared/turnout-utils";
 import { CouncilTurnoutHistory } from "./council-turnout-history";
-import { ExtLink, Fold, Section } from "./page-parts";
+import { Fold, Section } from "./page-parts";
 import { ScrollHint, TurnoutHeatTable } from "./turnout-heat-table";
 import { TurnoutTrendChart } from "./turnout-trend-chart";
 
@@ -163,11 +160,7 @@ export function TurnoutSection() {
               市議選どうしの比較（2019年・2022年）
             </h3>
             <p className="mt-1 mb-3 max-w-[680px] text-xs leading-relaxed text-mirai-text-secondary">
-              同じ市議選の、年代別の投票率です。2019年1月は
-              <ExtLink href={COUNCIL_HISTORY_SOURCE.url}>
-                {COUNCIL_HISTORY_SOURCE.label}
-              </ExtLink>
-              の値（小数第1位まで）、2022年12月は市の年代別投票状況表から計算した値です。2019年の投票区別の数字は公表されていません。
+              同じ市議選の、年代別の投票率です。2019年1月は議会だよりの値（小数第1位まで）、2022年12月は市の年代別投票状況表から計算した値です。2019年の投票区別の数字は公表されていません。
             </p>
             <TurnoutHeatTable
               caption="市議選の年代別投票率（2019年・2022年）"
