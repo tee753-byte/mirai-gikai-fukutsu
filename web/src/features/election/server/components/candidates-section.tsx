@@ -41,7 +41,7 @@ export function CandidatesSection({ today: _today }: { today: string }) {
       }
     >
       {hasPublishedCandidates &&
-        CANDIDATES_2026_PUBLICATION.publicationStatus === "published" ? (
+      CANDIDATES_2026_PUBLICATION.publicationStatus === "published" ? (
         <CandidateList publication={CANDIDATES_2026_PUBLICATION} />
       ) : (
         <>
