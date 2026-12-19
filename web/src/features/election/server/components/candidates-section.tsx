@@ -13,10 +13,10 @@ import {
 } from "../../shared/candidates-2026";
 import {
   ELECTION_2026,
-  ELECTION_DOT_COM_LIST_LINK, 
+  ELECTION_DOT_COM_LIST_LINK,
 } from "../../shared/election-2026";
 import { formatDateWithWeekday } from "../../shared/format";
-import { ExtLink, Section } from "./page-parts";
+import { Section } from "./page-parts";
 
 /**
  * 「候補者の情報」の章。時期と、立候補者データの有無で3つに出し分ける
@@ -25,7 +25,7 @@ import { ExtLink, Section } from "./page-parts";
  * 2. 告示日以降・データ未登録: 選管の発表を確認しだい載せる、と書き、公式ページへ案内
  * 3. データ登録後: 全員を同じ形のカードで、発表の順に出す
  */
-export function CandidatesSection({ today }: { today: string }) { 
+export function CandidatesSection({ _today }: { today: string }) {
   const kokuji = formatDateWithWeekday(ELECTION_2026.kokujiDate);
   const hasPublishedCandidates =
     CANDIDATES_2026_PUBLICATION.publicationStatus === "published" &&
