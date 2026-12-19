@@ -58,8 +58,6 @@ export function Election2026Page() {
                 label:
                   hasPublishedCandidates
                     ? "立候補者一覧"
-                     
-                       
                       : "立候補予定者（参考）",
               },
               { href: "#records", label: "議会での記録" },
