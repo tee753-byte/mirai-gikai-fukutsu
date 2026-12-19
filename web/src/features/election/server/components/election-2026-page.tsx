@@ -55,10 +55,9 @@ export function Election2026Page() {
               { href: "#voting", label: "投票の方法を見る" },
               {
                 href: "#candidates",
-                label:
-                  hasPublishedCandidates
-                    ? "立候補者一覧"
-                      : "立候補予定者（参考）",
+                label: hasPublishedCandidates
+                  ? "立候補者一覧"
+                  : "立候補予定者（参考）",
               },
               { href: "#records", label: "議会での記録" },
               { href: "#turnout", label: "過去の投票率" },
