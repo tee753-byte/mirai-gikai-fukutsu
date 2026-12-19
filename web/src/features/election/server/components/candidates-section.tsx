@@ -13,23 +13,19 @@ import {
 } from "../../shared/candidates-2026";
 import {
   ELECTION_2026,
-  ELECTION_DOT_COM_LIST_LINK,
-  getElectionPhase,
+  ELECTION_DOT_COM_LIST_LINK, 
 } from "../../shared/election-2026";
 import { formatDateWithWeekday } from "../../shared/format";
 import { ExtLink, Section } from "./page-parts";
 
 /**
  * 「候補者の情報」の章。時期と、立候補者データの有無で3つに出し分ける
- * （2026-11、Codexレビュー。告示日を過ぎても「正式な一覧はありません」が
- * 残る矛盾を防ぐ）。
  *
  * 1. 告示前: 正式な一覧はまだ無い、と書き、第三者メディアへの参考情報を明示する
  * 2. 告示日以降・データ未登録: 選管の発表を確認しだい載せる、と書き、公式ページへ案内
  * 3. データ登録後: 全員を同じ形のカードで、発表の順に出す
  */
-export function CandidatesSection({ today }: { today: string }) {
-  const phase = getElectionPhase(today);
+export function CandidatesSection({ today }: { today: string }) { 
   const kokuji = formatDateWithWeekday(ELECTION_2026.kokujiDate);
   const hasPublishedCandidates =
     CANDIDATES_2026_PUBLICATION.publicationStatus === "published" &&
@@ -41,14 +37,10 @@ export function CandidatesSection({ today }: { today: string }) {
       title={
         hasPublishedCandidates
           ? "福津市議会議員選挙2026 候補者一覧"
-           
-             
-            : "立候補が予想される顔ぶれ（参考）"
+          : "立候補が予想される顔ぶれ（参考）"
       }
     >
       {hasPublishedCandidates ? (
-       
-       
         <CandidateList publication={CANDIDATES_2026_PUBLICATION} />
       ) : (
         <>
@@ -78,14 +70,6 @@ export function CandidatesSection({ today }: { today: string }) {
             人を五十音順で掲載しています。選挙ドットコムに載っている人だけの一覧で、立候補予定者全員を示すものではありません。所属・区分は同サイトの掲載内容です。リンクは同サイトの本人ページに載っている媒体と、本人と確認できたThreadsに限ります。
           </p>
         </>
-       
-         
-           
-           
-             
-           
-           
-         
       )}
       {hasPublishedCandidates && (
         <div className="mt-6 rounded-lg border border-mirai-border px-4 py-4">
