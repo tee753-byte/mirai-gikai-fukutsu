@@ -39,18 +39,18 @@ export function CandidatesSection({ today }: { today: string }) {
     <Section
       id="candidates"
       title={
-        phase === "before_kokuji"
-          ? "立候補が予想される顔ぶれ（参考）"
-          : hasPublishedCandidates
-            ? "福津市議会議員選挙2026 候補者一覧"
-            : "立候補者情報（掲載準備中）"
+        hasPublishedCandidates
+          ? "福津市議会議員選挙2026 候補者一覧"
+           
+             
+            : "立候補が予想される顔ぶれ（参考）"
       }
     >
-      {phase !== "before_kokuji" &&
-      CANDIDATES_2026_PUBLICATION.publicationStatus === "published" &&
-      CANDIDATES_2026_PUBLICATION.candidates.length > 0 ? (
+      {hasPublishedCandidates ? (
+       
+       
         <CandidateList publication={CANDIDATES_2026_PUBLICATION} />
-      ) : phase === "before_kokuji" ? (
+      ) : (
         <>
           <p className="text-sm leading-relaxed text-mirai-text-secondary">
             立候補の届出は告示日（{kokuji}
@@ -78,16 +78,16 @@ export function CandidatesSection({ today }: { today: string }) {
             人を五十音順で掲載しています。選挙ドットコムに載っている人だけの一覧で、立候補予定者全員を示すものではありません。所属・区分は同サイトの掲載内容です。リンクは同サイトの本人ページに載っている媒体と、本人と確認できたThreadsに限ります。
           </p>
         </>
-      ) : (
-        <p className="text-sm leading-relaxed text-mirai-text-secondary">
-          立候補者の一覧は、選挙管理委員会の発表を確認しだい、ここに全員同じ形で載せます（掲載の準備中です）。最新の情報は、
-          <ExtLink href={ELECTION_2026.sourceUrl}>
-            福津市選挙管理委員会のページ
-          </ExtLink>
-          をご確認ください。
-        </p>
+       
+         
+           
+           
+             
+           
+           
+         
       )}
-      {phase !== "before_kokuji" && (
+      {hasPublishedCandidates && (
         <div className="mt-6 rounded-lg border border-mirai-border px-4 py-4">
           <h3 className="text-sm font-bold text-mirai-text">
             選挙ドットコム（外部サイト）
@@ -108,9 +108,9 @@ export function CandidatesSection({ today }: { today: string }) {
       )}
       <p className="mt-6 border-t border-mirai-border pt-4 text-xs leading-relaxed text-mirai-text-secondary">
         このサイトの運営者個人は、今回の選挙で候補者の支援活動に関わっています。
-        {phase === "before_kokuji"
-          ? "告示前の参考カードは五十音順で、全員同じ掲載基準を適用します。"
-          : "候補者一覧は選挙管理委員会の届出順に並べ、全員同じ掲載基準を適用します。"}
+        {hasPublishedCandidates
+          ? "候補者一覧は選挙管理委員会の届出順に並べ、全員同じ掲載基準を適用します。"
+          : "参考カードは五十音順で、全員同じ掲載基準を適用します。"}
         このサイトは選挙管理委員会の公式サイトではありません。
       </p>
     </Section>
