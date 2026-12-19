@@ -25,7 +25,7 @@ import { Section } from "./page-parts";
  * 2. 告示日以降・データ未登録: 選管の発表を確認しだい載せる、と書き、公式ページへ案内
  * 3. データ登録後: 全員を同じ形のカードで、発表の順に出す
  */
-export function CandidatesSection({ _today }: { today: string }) {
+export function CandidatesSection({ today: _today }: { today: string }) {
   const kokuji = formatDateWithWeekday(ELECTION_2026.kokujiDate);
   const hasPublishedCandidates =
     CANDIDATES_2026_PUBLICATION.publicationStatus === "published" &&
@@ -40,7 +40,8 @@ export function CandidatesSection({ _today }: { today: string }) {
           : "立候補が予想される顔ぶれ（参考）"
       }
     >
-      {hasPublishedCandidates ? (
+      {hasPublishedCandidates &&
+        CANDIDATES_2026_PUBLICATION.publicationStatus === "published" ? (
         <CandidateList publication={CANDIDATES_2026_PUBLICATION} />
       ) : (
         <>
