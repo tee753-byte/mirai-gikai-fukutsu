@@ -175,9 +175,6 @@ function CandidateList({
         立候補者{candidates.length}
         人を、選挙管理委員会の届出順に掲載しています。リンクは選挙ドットコムの本人ページに載っている媒体と、本人と確認できたThreadsに限ります。掲載は支持・推薦を意味しません。
       </p>
-      <p className="mt-2 text-xs leading-relaxed text-mirai-text-secondary">
-        区分を確認できない3人は、区分を表示していません。リンクを確認できない人は、名前と党派のみ掲載しています。
-      </p>
       <CandidateFilter
         key="published"
         entries={candidates.map((candidate) => ({
