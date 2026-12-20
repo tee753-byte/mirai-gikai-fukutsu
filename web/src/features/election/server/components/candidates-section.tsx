@@ -36,7 +36,7 @@ export function CandidatesSection({ today: _today }: { today: string }) {
       id="candidates"
       title={
         hasPublishedCandidates
-          ? "福津市議会議員選挙2026 候補者一覧"
+          ? "立候補者一覧（福津市選挙管理委員会の発表に基づく）"
           : "立候補が予想される顔ぶれ（参考）"
       }
     >
@@ -169,11 +169,14 @@ function CandidateList({
   return (
     <div>
       <p className="max-w-[680px] text-sm leading-relaxed text-mirai-text-secondary">
-        各候補者の公式ホームページや選挙ドットコムの議員ページ、SNSなどへのリンクを掲載しています。候補者の政策や活動を知るための参考情報としてご活用ください。
+        確認できた候補者について、公式ホームページや選挙ドットコムの議員ページ、SNSなどへのリンクを掲載しています。候補者の政策や活動を知るための参考情報としてご活用ください。
       </p>
       <p className="mt-2 text-xs leading-relaxed text-mirai-text-secondary">
         立候補者{candidates.length}
         人を、選挙管理委員会の届出順に掲載しています。リンクは選挙ドットコムの本人ページに載っている媒体と、本人と確認できたThreadsに限ります。掲載は支持・推薦を意味しません。
+      </p>
+      <p className="mt-2 text-xs leading-relaxed text-mirai-text-secondary">
+        区分を確認できない3人は、区分を表示していません。リンクを確認できない人は、名前と党派のみ掲載しています。
       </p>
       <CandidateFilter
         key="published"
@@ -185,6 +188,17 @@ function CandidateList({
       />
       <p className="mt-5 text-xs leading-relaxed text-mirai-text-secondary">
         {`最終更新：${publication.updatedAt}`}
+      </p>
+      <p className="mt-2 text-xs leading-relaxed text-mirai-text-secondary">
+        出典：
+        <a
+          href={publication.sourceUrl}
+          target="_blank"
+          rel="noopener noreferrer"
+          className="text-mirai-link underline underline-offset-2"
+        >
+          福津市選挙管理委員会「候補者一覧（12月20日午後5時確定）」
+        </a>
       </p>
     </div>
   );
@@ -216,8 +230,8 @@ function CandidateCard({
           {candidate.name}
         </h3>
         <p className="mt-1 break-words text-xs text-mirai-text-secondary md:text-sm">
-          {candidate.party ?? "所属未確認"} ／{" "}
-          {candidate.status ?? "区分未確認"}
+          {candidate.party ?? "所属未確認"}
+          {candidate.status && ` ／ ${candidate.status}`}
         </p>
         {hasPrimaryLinks && (
           <div className="mt-3 flex min-w-0 flex-col gap-1.5 md:mt-4 md:flex-row md:flex-wrap md:gap-2">
