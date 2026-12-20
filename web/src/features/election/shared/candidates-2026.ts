@@ -1,3 +1,5 @@
+import { buildPublishedCandidates } from "./utils/build-published-candidates";
+
 /**
  * 2026年市議選の立候補者（告示日に選挙管理委員会が発表したもの）。
  *
@@ -29,7 +31,8 @@ export type Candidate2026 = {
   /** 選管の発表の順（並び順の根拠） */
   order: number;
   name: string;
-  status: CandidateStatus;
+  /** 選管一覧に区分はなく、確認できない場合は省略する */
+  status?: CandidateStatus;
   /** 所属（党派）。選管の発表どおり。無所属なら "無所属" */
   party: string;
   /** 本人の公式サイトと選挙ドットコムの本人ページは別に管理する */
@@ -299,8 +302,151 @@ export type CandidatePublication2026 =
     };
 
 export const CANDIDATES_2026_PUBLICATION: CandidatePublication2026 = {
-  publicationStatus: "preparing",
-  sourceUrl: null,
-  updatedAt: null,
-  candidates: [],
+  publicationStatus: "published",
+  sourceUrl:
+    "https://www.city.fukutsu.lg.jp/material/files/group/12/shigi_20261227_todokede.pdf",
+  updatedAt: "2026年12月21日 00:30",
+  candidates: buildPublishedCandidates(PROSPECTIVE_CANDIDATES_2026, [
+    {
+      id: "hirakawa-takako",
+      order: 1,
+      name: "平川 たかこ",
+      party: "国民民主党",
+      reuseExisting: true,
+    },
+    { id: "takayama-kenji", order: 2, name: "高山 けんじ", party: "無所属" },
+    {
+      id: "saeki-miho",
+      order: 3,
+      name: "佐伯 美保",
+      party: "無所属",
+      reuseExisting: true,
+    },
+    {
+      id: "oyama-takayuki",
+      order: 4,
+      name: "大山 たかゆき",
+      party: "無所属",
+      reuseExisting: true,
+    },
+    {
+      id: "hamada-takeshi",
+      order: 5,
+      name: "はまだ 孟士",
+      party: "無所属",
+      reuseExisting: true,
+    },
+    {
+      id: "nakano-kazumi",
+      order: 6,
+      name: "中野 かずみ",
+      party: "ふくおか市民政治ネットワーク",
+      reuseExisting: true,
+    },
+    {
+      id: "ideguchi-tadanobu",
+      order: 7,
+      name: "いでぐち 忠信",
+      party: "公明党",
+      reuseExisting: true,
+    },
+    {
+      id: "nagoya-koki",
+      order: 8,
+      name: "なごや 孝樹",
+      party: "無所属",
+      reuseExisting: true,
+    },
+    {
+      id: "noguchi-kentaro",
+      order: 9,
+      name: "のぐち 健太郎",
+      party: "無所属",
+      reuseExisting: true,
+    },
+    {
+      id: "hamachi-katsuji",
+      order: 10,
+      name: "はまち かつ治",
+      party: "無所属",
+      reuseExisting: true,
+    },
+    {
+      id: "iwashita-yutaka",
+      order: 11,
+      name: "岩下 ゆたか",
+      party: "日本共産党",
+      reuseExisting: true,
+    },
+    {
+      id: "hata-hiroshi",
+      order: 12,
+      name: "はた ひろし",
+      party: "無所属",
+      reuseExisting: true,
+    },
+    {
+      id: "ishida-manami",
+      order: 13,
+      name: "石田 まなみ",
+      party: "社会民主党",
+      reuseExisting: true,
+    },
+    {
+      id: "ichiki-noriko",
+      order: 14,
+      name: "一木 のりこ",
+      party: "公明党",
+      reuseExisting: true,
+    },
+    {
+      id: "kuramoto-toshinori",
+      order: 15,
+      name: "くらもと 敏徳",
+      party: "無所属",
+    },
+    {
+      id: "iwawaki-yuki",
+      order: 16,
+      name: "岩脇 ゆき",
+      party: "参政党",
+      reuseExisting: true,
+    },
+    { id: "hayashi-chiyo", order: 17, name: "林 チヨ", party: "無所属" },
+    {
+      id: "nishino-ryo",
+      order: 18,
+      name: "西野 りょう",
+      party: "無所属",
+      reuseExisting: true,
+    },
+    {
+      id: "toda-shinichi",
+      order: 19,
+      name: "戸田 進一",
+      party: "日本共産党",
+      reuseExisting: true,
+    },
+    {
+      id: "nakamura-kiyotaka",
+      order: 20,
+      name: "中村 きよたか",
+      party: "無所属",
+      reuseExisting: true,
+    },
+    {
+      id: "toyoda-yuji",
+      order: 21,
+      name: "豊田 ゆうじ",
+      party: "無所属",
+      reuseExisting: true,
+    },
+    {
+      id: "yamamoto-yuhei",
+      order: 22,
+      name: "山本 ゆうへい",
+      party: "無所属",
+      reuseExisting: true,
+    },
+  ]),
 };
