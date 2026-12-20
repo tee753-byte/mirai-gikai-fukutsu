@@ -305,7 +305,7 @@ export const CANDIDATES_2026_PUBLICATION: CandidatePublication2026 = {
   publicationStatus: "published",
   sourceUrl:
     "https://www.city.fukutsu.lg.jp/material/files/group/12/shigi_20261227_todokede.pdf",
-  updatedAt: "2026年12月21日 00:30",
+  updatedAt: "2026年12月21日 00:54",
   candidates: buildPublishedCandidates(PROSPECTIVE_CANDIDATES_2026, [
     {
       id: "hirakawa-takako",
@@ -314,7 +314,13 @@ export const CANDIDATES_2026_PUBLICATION: CandidatePublication2026 = {
       party: "国民民主党",
       reuseExisting: true,
     },
-    { id: "takayama-kenji", order: 2, name: "高山 けんじ", party: "無所属" },
+    {
+      id: "takayama-kenji",
+      order: 2,
+      name: "高山 けんじ",
+      party: "無所属",
+      status: "前職",
+    },
     {
       id: "saeki-miho",
       order: 3,
@@ -404,6 +410,7 @@ export const CANDIDATES_2026_PUBLICATION: CandidatePublication2026 = {
       order: 15,
       name: "くらもと 敏徳",
       party: "無所属",
+      status: "前職",
     },
     {
       id: "iwawaki-yuki",
@@ -412,7 +419,13 @@ export const CANDIDATES_2026_PUBLICATION: CandidatePublication2026 = {
       party: "参政党",
       reuseExisting: true,
     },
-    { id: "hayashi-chiyo", order: 17, name: "林 チヨ", party: "無所属" },
+    {
+      id: "hayashi-chiyo",
+      order: 17,
+      name: "林 チヨ",
+      party: "無所属",
+      status: "新人",
+    },
     {
       id: "nishino-ryo",
       order: 18,

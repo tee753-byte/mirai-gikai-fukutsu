@@ -5,7 +5,7 @@ import type {
 
 export type PublishedCandidateEntry = Pick<
   Candidate2026,
-  "id" | "order" | "name" | "party"
+  "id" | "order" | "name" | "party" | "status"
 > & { reuseExisting?: true };
 
 /** 確定一覧の氏名・党派・届出順と、既存の確認済みリンクを組み合わせる。 */
