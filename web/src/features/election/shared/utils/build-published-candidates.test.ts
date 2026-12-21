@@ -38,7 +38,7 @@ describe("2026年福津市議選の確定候補者一覧", () => {
     ]);
   });
 
-  it("既存19人のリンクを保持し、追加3人にリンクを付けず確認済み区分を表示する", () => {
+  it("既存19人のリンクを保持し、追加3人の本人ページと確認済み区分を表示する", () => {
     const existingById = new Map(
       PROSPECTIVE_CANDIDATES_2026.map((candidate) => [candidate.id, candidate])
     );
@@ -46,6 +46,11 @@ describe("2026年福津市議選の確定候補者一覧", () => {
       ["takayama-kenji", "前職"],
       ["kuramoto-toshinori", "前職"],
       ["hayashi-chiyo", "新人"],
+    ]);
+    const newProfileUrls = new Map([
+      ["takayama-kenji", "https://go2senkyo.com/seijika/168505"],
+      ["kuramoto-toshinori", "https://go2senkyo.com/seijika/186078"],
+      ["hayashi-chiyo", "https://go2senkyo.com/seijika/201853"],
     ]);
 
     for (const candidate of CANDIDATES_2026_PUBLICATION.candidates) {
@@ -58,7 +63,9 @@ describe("2026年福津市議選の確定候補者一覧", () => {
         expect(candidate.status).toBe(existing.status);
       } else {
         expect(candidate.status).toBe(newStatuses.get(candidate.id));
-        expect(candidate.electionDotComUrl).toBeUndefined();
+        expect(candidate.electionDotComUrl).toBe(
+          newProfileUrls.get(candidate.id)
+        );
         expect(candidate.officialUrl).toBeUndefined();
         expect(candidate.socialLinks).toBeUndefined();
         expect(candidate.otherLinks).toBeUndefined();
