@@ -35,6 +35,9 @@ export type Candidate2026 = {
   status?: CandidateStatus;
   /** 所属（党派）。選管の発表どおり。無所属なら "無所属" */
   party: string;
+  /** 市選挙管理委員会の確定開票結果 */
+  votes: number;
+  result: "当選" | "落選";
   /** 本人の公式サイトと選挙ドットコムの本人ページは別に管理する */
   officialUrl?: HttpsUrl;
   electionDotComUrl?: HttpsUrl;
@@ -46,7 +49,7 @@ export type Candidate2026 = {
 /** 告示前の参考情報。正式な立候補者データとは分けて管理する。 */
 export type ProspectiveCandidate2026 = Omit<
   Candidate2026,
-  "party" | "status"
+  "party" | "status" | "votes" | "result"
 > & {
   party?: string;
   status?: CandidateStatus;
@@ -310,6 +313,8 @@ export const CANDIDATES_2026_PUBLICATION: CandidatePublication2026 = {
     {
       id: "hirakawa-takako",
       order: 1,
+      votes: 886,
+      result: "当選",
       name: "平川 たかこ",
       party: "国民民主党",
       reuseExisting: true,
@@ -317,6 +322,8 @@ export const CANDIDATES_2026_PUBLICATION: CandidatePublication2026 = {
     {
       id: "takayama-kenji",
       order: 2,
+      votes: 1097,
+      result: "当選",
       name: "高山 けんじ",
       party: "無所属",
       status: "前職",
@@ -325,6 +332,8 @@ export const CANDIDATES_2026_PUBLICATION: CandidatePublication2026 = {
     {
       id: "saeki-miho",
       order: 3,
+      votes: 1065,
+      result: "当選",
       name: "佐伯 美保",
       party: "無所属",
       reuseExisting: true,
@@ -332,6 +341,8 @@ export const CANDIDATES_2026_PUBLICATION: CandidatePublication2026 = {
     {
       id: "oyama-takayuki",
       order: 4,
+      votes: 819,
+      result: "当選",
       name: "大山 たかゆき",
       party: "無所属",
       reuseExisting: true,
@@ -339,6 +350,8 @@ export const CANDIDATES_2026_PUBLICATION: CandidatePublication2026 = {
     {
       id: "hamada-takeshi",
       order: 5,
+      votes: 1100,
+      result: "当選",
       name: "はまだ 孟士",
       party: "無所属",
       reuseExisting: true,
@@ -346,6 +359,8 @@ export const CANDIDATES_2026_PUBLICATION: CandidatePublication2026 = {
     {
       id: "nakano-kazumi",
       order: 6,
+      votes: 677,
+      result: "当選",
       name: "中野 かずみ",
       party: "ふくおか市民政治ネットワーク",
       reuseExisting: true,
@@ -353,6 +368,8 @@ export const CANDIDATES_2026_PUBLICATION: CandidatePublication2026 = {
     {
       id: "ideguchi-tadanobu",
       order: 7,
+      votes: 1111,
+      result: "当選",
       name: "いでぐち 忠信",
       party: "公明党",
       reuseExisting: true,
@@ -360,6 +377,8 @@ export const CANDIDATES_2026_PUBLICATION: CandidatePublication2026 = {
     {
       id: "nagoya-koki",
       order: 8,
+      votes: 629,
+      result: "当選",
       name: "なごや 孝樹",
       party: "無所属",
       reuseExisting: true,
@@ -367,6 +386,8 @@ export const CANDIDATES_2026_PUBLICATION: CandidatePublication2026 = {
     {
       id: "noguchi-kentaro",
       order: 9,
+      votes: 603,
+      result: "落選",
       name: "のぐち 健太郎",
       party: "無所属",
       reuseExisting: true,
@@ -374,6 +395,8 @@ export const CANDIDATES_2026_PUBLICATION: CandidatePublication2026 = {
     {
       id: "hamachi-katsuji",
       order: 10,
+      votes: 577,
+      result: "落選",
       name: "はまち かつ治",
       party: "無所属",
       reuseExisting: true,
@@ -381,6 +404,8 @@ export const CANDIDATES_2026_PUBLICATION: CandidatePublication2026 = {
     {
       id: "iwashita-yutaka",
       order: 11,
+      votes: 909,
+      result: "当選",
       name: "岩下 ゆたか",
       party: "日本共産党",
       reuseExisting: true,
@@ -388,6 +413,8 @@ export const CANDIDATES_2026_PUBLICATION: CandidatePublication2026 = {
     {
       id: "hata-hiroshi",
       order: 12,
+      votes: 1113,
+      result: "当選",
       name: "はた ひろし",
       party: "無所属",
       reuseExisting: true,
@@ -395,6 +422,8 @@ export const CANDIDATES_2026_PUBLICATION: CandidatePublication2026 = {
     {
       id: "ishida-manami",
       order: 13,
+      votes: 841,
+      result: "当選",
       name: "石田 まなみ",
       party: "社会民主党",
       reuseExisting: true,
@@ -402,6 +431,8 @@ export const CANDIDATES_2026_PUBLICATION: CandidatePublication2026 = {
     {
       id: "ichiki-noriko",
       order: 14,
+      votes: 1334,
+      result: "当選",
       name: "一木 のりこ",
       party: "公明党",
       reuseExisting: true,
@@ -409,6 +440,8 @@ export const CANDIDATES_2026_PUBLICATION: CandidatePublication2026 = {
     {
       id: "kuramoto-toshinori",
       order: 15,
+      votes: 623,
+      result: "落選",
       name: "くらもと 敏徳",
       party: "無所属",
       status: "前職",
@@ -417,6 +450,8 @@ export const CANDIDATES_2026_PUBLICATION: CandidatePublication2026 = {
     {
       id: "iwawaki-yuki",
       order: 16,
+      votes: 1144,
+      result: "当選",
       name: "岩脇 ゆき",
       party: "参政党",
       reuseExisting: true,
@@ -424,6 +459,8 @@ export const CANDIDATES_2026_PUBLICATION: CandidatePublication2026 = {
     {
       id: "hayashi-chiyo",
       order: 17,
+      votes: 890,
+      result: "当選",
       name: "林 チヨ",
       party: "無所属",
       status: "新人",
@@ -432,6 +469,8 @@ export const CANDIDATES_2026_PUBLICATION: CandidatePublication2026 = {
     {
       id: "nishino-ryo",
       order: 18,
+      votes: 821,
+      result: "当選",
       name: "西野 りょう",
       party: "無所属",
       reuseExisting: true,
@@ -439,6 +478,8 @@ export const CANDIDATES_2026_PUBLICATION: CandidatePublication2026 = {
     {
       id: "toda-shinichi",
       order: 19,
+      votes: 1738,
+      result: "当選",
       name: "戸田 進一",
       party: "日本共産党",
       reuseExisting: true,
@@ -446,6 +487,8 @@ export const CANDIDATES_2026_PUBLICATION: CandidatePublication2026 = {
     {
       id: "nakamura-kiyotaka",
       order: 20,
+      votes: 864,
+      result: "当選",
       name: "中村 きよたか",
       party: "無所属",
       reuseExisting: true,
@@ -453,6 +496,8 @@ export const CANDIDATES_2026_PUBLICATION: CandidatePublication2026 = {
     {
       id: "toyoda-yuji",
       order: 21,
+      votes: 584,
+      result: "落選",
       name: "豊田 ゆうじ",
       party: "無所属",
       reuseExisting: true,
@@ -460,6 +505,8 @@ export const CANDIDATES_2026_PUBLICATION: CandidatePublication2026 = {
     {
       id: "yamamoto-yuhei",
       order: 22,
+      votes: 855,
+      result: "当選",
       name: "山本 ゆうへい",
       party: "無所属",
       reuseExisting: true,

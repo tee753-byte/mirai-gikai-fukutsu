@@ -25,8 +25,8 @@ export function PhaseStatus({ today }: { today: string }) {
       text: "投票所は、郵送される入場券や市の一覧でご確認ください",
     },
     after_voting: {
-      badge: "投票は終わりました",
-      text: "開票結果は、福津市選挙管理委員会の発表をご確認ください",
+      badge: "結果掲載",
+      text: "開票結果を掲載しました",
     },
   }[phase];
 

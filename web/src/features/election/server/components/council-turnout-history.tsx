@@ -1,9 +1,9 @@
 import { PAST_COUNCIL_TURNOUT } from "../../shared/council-history";
-import type { ElectionSummary } from "../../shared/turnout-data";
+import { ELECTION_SUMMARIES } from "../../shared/turnout-data";
 
 type Props = {
-  /** 市の開票結果から取った直近の市議選（2022年12月） */
-  lastCouncil: ElectionSummary;
+  /** 市の開票結果から取った直近の市議選 */
+  lastCouncil: { id: string };
 };
 
 /** "2019-01" や "2022-12-25" を、横軸に置くための年（小数）にする */
@@ -29,14 +29,16 @@ export function CouncilTurnoutHistory({ lastCouncil }: Props) {
       rate: t.rate,
       latest: false,
     })),
-    {
-      key: lastCouncil.id,
-      year: toYear(lastCouncil.date),
-      label: `${lastCouncil.date.slice(0, 4)}年${Number(lastCouncil.date.slice(5, 7))}月`,
-      text: `${lastCouncil.rate.toFixed(2)}%`,
-      rate: lastCouncil.rate,
-      latest: true,
-    },
+    ...ELECTION_SUMMARIES.filter((s) => s.type === "local_council").map(
+      (s) => ({
+        key: s.id,
+        year: toYear(s.date),
+        label: `${s.date.slice(0, 4)}年${Number(s.date.slice(5, 7))}月`,
+        text: `${s.rate.toFixed(2)}%`,
+        rate: s.rate,
+        latest: s.id === lastCouncil.id,
+      })
+    ),
   ];
 
   const W = 440;
@@ -138,7 +140,7 @@ export function CouncilTurnoutHistory({ lastCouncil }: Props) {
         })}
       </svg>
       <p className="mt-2 text-xs leading-relaxed text-mirai-text-secondary">
-        横軸は投票した時期の間隔どおりです。2019年1月までは議会だよりの値（小数第1位まで）、2022年12月は市の開票結果の値です。資料へのリンクはページ下部の出典にまとめています。
+        横軸は投票した時期の間隔どおりです。2019年1月までは議会だよりの値（小数第1位まで）、2022年12月と2026年12月は市の開票結果の値です。資料へのリンクはページ下部の出典にまとめています。
       </p>
     </div>
   );

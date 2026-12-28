@@ -20,6 +20,11 @@ export const ELECTION_2026 = {
   sourceUrl: "https://www.city.fukutsu.lg.jp/shisei/senkyo/2027shigi.html",
 } as const;
 
+export const ELECTION_RESULTS_2026 = {
+  sourceUrl: "https://www.city.fukutsu.lg.jp/shisei/senkyo/21610.html",
+  updatedAt: "2026年12月28日",
+} as const;
+
 /**
  * 選挙の進み具合。ページの冒頭で「いまどの時期か」を出すのに使う。
  * 時期によってページの主役を入れ替える（設計書「時期対応型」の節）。

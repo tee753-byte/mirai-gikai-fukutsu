@@ -3,6 +3,7 @@ import { JsonLd } from "@/components/seo/json-ld";
 import { About } from "@/components/top/about";
 import { BudgetOverviewBanner } from "@/components/top/budget-overview-banner";
 import { CommitteeReportsBanner } from "@/components/top/committee-reports-banner";
+import { ElectionResultNotice } from "@/components/top/election-result-notice";
 import { GeneralQuestionsBanner } from "@/components/top/general-questions-banner";
 import { Hero } from "@/components/top/hero";
 import { PastSessionsSection } from "@/components/top/past-sessions-section";
@@ -133,6 +134,11 @@ export default async function Home() {
           />
         </Container>
       )}
+
+      {/* 選挙結果への案内は、お知らせとして議会のトピックスより前に置く */}
+      <Container className="pt-6">
+        <ElectionResultNotice />
+      </Container>
 
       {/* トピックス（暮らしに関わりの大きいテーマ）
           市民に一番読んでほしい内容なので、各機能への入口より前に置く。
