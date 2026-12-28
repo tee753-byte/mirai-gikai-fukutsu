@@ -20,6 +20,7 @@ import type { BillWithContent } from "@/features/bills/shared/types";
 import { getSessionsWithBudget } from "@/features/budget-overview/server/loaders/get-sessions-with-budget";
 import { HomeChatClient } from "@/features/chat/client/components/home-chat-client";
 import { CurrentCouncilSession } from "@/features/council-sessions/client/components/current-council-session";
+import { ClosedSessionPreviewCard } from "@/features/council-sessions/server/components/closed-session-preview-card";
 import { SessionPreviewContent } from "@/features/council-sessions/server/components/session-preview-content";
 import {
   getSessionPreviewData,
@@ -115,30 +116,33 @@ export default async function Home() {
         hasPreviewBanner={sessionPreview != null}
       />
 
-      {/*
-        一番新しい会期の予告（まだ議案の内容を掲載できていない会期のみ）
-        「本日は」バーの直後に置く。会期日程・一般質問予定・議案等一覧をまるごと
-        トップページに出す（予告ページ /sessions/[slug]/preview と同じ内容）。
-        「一覧に飛ばないと今なにが話し合われているか分からない」との指摘を受けて、
-        2026-09-13にバナー1行から現在の形に変更した。開催期間が終わっても
-        （currentSessionがnullになっても）速報の実データが入るまでは出し続ける
-        （2026-09-18、latestSessionベースに変更）。
-      */}
-      {sessionPreview && latestSession && (
-        <Container className="pt-6">
-          <SessionPreviewContent
-            session={latestSession}
-            preview={sessionPreview}
-            headingLevel="h2"
-            isOpen={isLatestSessionOpen}
-          />
-        </Container>
-      )}
-
-      {/* 選挙結果への案内は、お知らせとして議会のトピックスより前に置く */}
+      {/* 投開票直後のお知らせを、閉会済みの定例会記録より先に案内する */}
       <Container className="pt-6">
         <ElectionResultNotice />
       </Container>
+
+      {/*
+        一番新しい会期の予告（まだ議案の内容を掲載できていない会期のみ）
+        開会中は内容をトップにも掲載する。閉会後は短い案内にして、会期日程・
+        一般質問・議案等一覧の全文は既存の詳細ページで読めるようにする。
+      */}
+      {sessionPreview && latestSession && (
+        <Container className="pt-6">
+          {isLatestSessionOpen ? (
+            <SessionPreviewContent
+              session={latestSession}
+              preview={sessionPreview}
+              headingLevel="h2"
+              isOpen
+            />
+          ) : (
+            <ClosedSessionPreviewCard
+              session={latestSession}
+              preview={sessionPreview}
+            />
+          )}
+        </Container>
+      )}
 
       {/* トピックス（暮らしに関わりの大きいテーマ）
           市民に一番読んでほしい内容なので、各機能への入口より前に置く。
