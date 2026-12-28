@@ -1,9 +1,8 @@
 /**
- * 福津市の過去の投票率（市議選特設ページ用）。
+ * 福津市の投票率の推移（市議選特設ページ用）。
  *
  * 出典は福津市選挙管理委員会の公表資料（各選挙の開票結果ページと年代別投票状況表）。
- * 全投票区・全年代を同じ基準で並べた集計だけを掲載する。候補者ごとの得票は
- * 載せない（段階①では候補者を扱わない。設計書3章）。取得日 2026-09-22。
+ * 全投票区・全年代を同じ基準で並べた集計だけを掲載する。
  *
  * 手で数字を書き換えない。元データを直したら書き出し直す。
  */
@@ -122,6 +121,18 @@ export const ELECTION_SUMMARIES: ElectionSummary[] = [
     rate: 58.53,
     earlyShare: null,
     url: "https://www.city.fukutsu.lg.jp/shisei/senkyo/past/19049.html",
+  },
+  {
+    id: "E2026-12-27_council",
+    date: "2026-12-27",
+    name: "福津市議会議員一般選挙",
+    type: "local_council",
+    typeLabel: "市議会議員選挙",
+    eligible: 55099,
+    voters: 20510,
+    rate: 37.22,
+    earlyShare: null,
+    url: "https://www.city.fukutsu.lg.jp/shisei/senkyo/21610.html",
   },
 ];
 

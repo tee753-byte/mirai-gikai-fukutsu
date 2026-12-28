@@ -9,9 +9,9 @@ import { buildBreadcrumbSchema } from "@/lib/structured-data";
 
 const PAGE_PATH = "/election/2026";
 const SEO_TITLE =
-  "福津市議会議員選挙2026｜候補者情報・投票ガイド｜みらい議会＠福津市";
+  "福津市議会議員選挙2026｜開票結果・候補者情報｜みらい議会＠福津市";
 const SEO_DESCRIPTION =
-  "2026年12月27日投開票の福津市議会議員選挙。候補者情報、期日前投票、投票所、過去の議会活動や投票率をまとめています。";
+  "2026年12月27日の福津市議会議員選挙の開票結果と候補者22人の情報。得票数、投票率、過去の議会活動や投票率の推移を掲載しています。";
 const OG_IMAGE = {
   url: "/ogp.jpg",
   width: 1200,

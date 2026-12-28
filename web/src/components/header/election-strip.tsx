@@ -26,7 +26,7 @@ export function ElectionStrip({ pathname }: { pathname: string }) {
         className="flex h-8 rounded-b-2xl items-center justify-center gap-1.5 bg-mirai-gradient-start text-xs font-bold text-primary-accent"
       >
         <Vote className="h-4 w-4 shrink-0" aria-hidden />
-        福津市議選2026 投票ガイドを表示しています
+        福津市議選2026 開票結果を表示しています
       </div>
     );
   }
@@ -37,12 +37,10 @@ export function ElectionStrip({ pathname }: { pathname: string }) {
       className="group flex h-8 rounded-b-2xl items-center justify-center gap-1.5 bg-primary-accent px-3 text-xs font-bold text-white transition-opacity hover:opacity-90 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary-accent"
     >
       <Vote className="h-4 w-4 shrink-0" aria-hidden />
-      <span className="sm:hidden">12/27（日）福津市議選</span>
-      <span className="hidden sm:inline">
-        12月27日（日）は福津市議会議員選挙
-      </span>
+      <span className="sm:hidden">福津市議選2026 開票結果</span>
+      <span className="hidden sm:inline">福津市議会議員選挙2026 開票結果</span>
       <span className="ml-1 inline-flex items-center gap-0.5 rounded-full bg-mirai-badge-yellow px-2.5 py-0.5 text-sm font-extrabold text-primary-accent transition-colors group-hover:bg-mirai-highlight">
-        特集を見る
+        結果を見る
         <ArrowRight className="h-3.5 w-3.5" aria-hidden />
       </span>
     </Link>

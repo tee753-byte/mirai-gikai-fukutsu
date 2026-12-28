@@ -53,10 +53,12 @@ describe("投票率データ", () => {
     }
   });
 
-  // 地方選挙は年代別資料に全投票者が含まれるため、合計が市の公表値と一致するはず
-  it("地方選挙では、年代別の合計が市の公表する有権者数・投票者数と一致する", () => {
+  // 年代別資料がある地方選挙では、全投票者を含むため合計が公表値と一致する
+  it("年代別資料がある地方選挙では、合計が市の公表値と一致する", () => {
     const local = ELECTION_SUMMARIES.filter(
-      (s) => s.type === "local_mayor" || s.type === "local_council"
+      (s) =>
+        (s.type === "local_mayor" || s.type === "local_council") &&
+        TURNOUT_BY_AGE[s.id]
     );
     expect(local.length).toBeGreaterThan(0);
     for (const s of local) {

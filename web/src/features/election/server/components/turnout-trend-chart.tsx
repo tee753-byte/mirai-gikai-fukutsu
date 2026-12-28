@@ -91,7 +91,7 @@ export function TurnoutTrendChart({ summaries }: Props) {
   const y = (v: number) => pad.t + ((hi - v) / (hi - lo)) * (H - pad.t - pad.b);
   const ticks = [30, 35, 40, 45, 50, 55, 60, 65];
   const types = [...new Set(summaries.map((s) => s.type))];
-  const lastCouncil = summaries.findLast((s) => s.type === "local_council");
+  const previousCouncil = summaries.find((s) => s.id === "E2022-12-25_council");
 
   return (
     <div>
@@ -122,26 +122,26 @@ export function TurnoutTrendChart({ summaries }: Props) {
               </text>
             </g>
           ))}
-          {lastCouncil && (
+          {previousCouncil && (
             <g>
               <line
                 x1={pad.l}
                 x2={W - pad.r}
-                y1={y(lastCouncil.rate)}
-                y2={y(lastCouncil.rate)}
+                y1={y(previousCouncil.rate)}
+                y2={y(previousCouncil.rate)}
                 stroke={TYPE_COLORS.local_council}
                 strokeWidth={1.5}
                 strokeDasharray="6 4"
               />
               <text
                 x={W - pad.r}
-                y={y(lastCouncil.rate) + 16}
+                y={y(previousCouncil.rate) + 16}
                 textAnchor="end"
                 fontSize={11.5}
                 fontWeight={700}
                 fill="var(--color-election-council-text)"
               >
-                前回の市議選 {lastCouncil.rate.toFixed(2)}%
+                前回の市議選 {previousCouncil.rate.toFixed(2)}%
               </text>
             </g>
           )}

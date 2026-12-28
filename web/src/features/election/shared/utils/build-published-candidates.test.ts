@@ -88,6 +88,8 @@ describe("2026年福津市議選の確定候補者一覧", () => {
             order: 1,
             name: "未登録",
             party: "無所属",
+            votes: 0,
+            result: "落選",
             reuseExisting: true,
           },
         ]

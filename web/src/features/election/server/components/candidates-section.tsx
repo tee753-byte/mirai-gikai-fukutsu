@@ -36,7 +36,7 @@ export function CandidatesSection({ today: _today }: { today: string }) {
       id="candidates"
       title={
         hasPublishedCandidates
-          ? "立候補者一覧（福津市選挙管理委員会の発表に基づく）"
+          ? "候補者一覧（届出順）"
           : "立候補が予想される顔ぶれ（参考）"
       }
     >
@@ -172,7 +172,7 @@ function CandidateList({
         確認できた候補者について、公式ホームページや選挙ドットコムの議員ページ、SNSなどへのリンクを掲載しています。候補者の政策や活動を知るための参考情報としてご活用ください。
       </p>
       <p className="mt-2 text-xs leading-relaxed text-mirai-text-secondary">
-        立候補者{candidates.length}
+        候補者{candidates.length}
         人を、選挙管理委員会の届出順に掲載しています。リンクは選挙ドットコムの本人ページに載っている媒体と、本人と確認できたThreadsに限ります。掲載は支持・推薦を意味しません。
       </p>
       <CandidateFilter
@@ -184,7 +184,7 @@ function CandidateList({
         }))}
       />
       <p className="mt-5 text-xs leading-relaxed text-mirai-text-secondary">
-        {`最終更新：${publication.updatedAt}`}
+        {`候補者の基本情報・リンクの最終確認：${publication.updatedAt}`}
       </p>
       <p className="mt-2 text-xs leading-relaxed text-mirai-text-secondary">
         出典：
@@ -230,6 +230,16 @@ function CandidateCard({
           {candidate.party ?? "所属未確認"}
           {candidate.status && ` ／ ${candidate.status}`}
         </p>
+        {"votes" in candidate && (
+          <p className="mt-2 flex items-center gap-2 text-sm text-mirai-text">
+            <span className="font-bold tabular-nums">
+              {candidate.votes.toLocaleString("ja-JP")}票
+            </span>
+            <span className="rounded-full border border-mirai-border bg-mirai-surface-light px-2 py-0.5 text-xs">
+              {candidate.result}
+            </span>
+          </p>
+        )}
         {hasPrimaryLinks && (
           <div className="mt-3 flex min-w-0 flex-col gap-1.5 md:mt-4 md:flex-row md:flex-wrap md:gap-2">
             {candidate.electionDotComUrl && (

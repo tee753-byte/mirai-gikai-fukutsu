@@ -13,7 +13,7 @@ import { ScrollHint, TurnoutHeatTable } from "./turnout-heat-table";
 import { TurnoutTrendChart } from "./turnout-trend-chart";
 
 /**
- * 「過去の投票率」の章。前回の市議選の投票率を基準として大きく出し、
+ * 「投票率の推移」の章。今回の市議選の投票率を大きく出し、
  * 推移のグラフと表、年代別・投票区別（折りたたみ）を並べる。
  */
 export function TurnoutSection() {
@@ -24,20 +24,29 @@ export function TurnoutSection() {
   const lastCouncil = ELECTION_SUMMARIES.findLast(
     (s) => s.type === "local_council"
   );
+  const previousCouncil = ELECTION_SUMMARIES.find(
+    (s) => s.id === "E2022-12-25_council"
+  );
   const columnLabel = (id: string) =>
     shortElectionLabel(ELECTION_SUMMARIES, id);
 
   return (
-    <Section id="turnout" title="過去の投票率">
+    <Section id="turnout" title="投票率の推移">
       {lastCouncil && (
         <div className="mb-5 inline-flex flex-col rounded-lg border-l-4 border-election-council bg-mirai-surface-light px-4 py-3">
           <span className="text-xs text-mirai-text-secondary">
-            前回の市議選（{lastCouncil.date.slice(0, 4)}年
+            今回の市議選（{lastCouncil.date.slice(0, 4)}年
             {Number(lastCouncil.date.slice(5, 7))}月）の投票率
           </span>
           <span className="text-3xl font-bold tabular-nums text-mirai-text">
             {lastCouncil.rate.toFixed(2)}%
           </span>
+          {previousCouncil && (
+            <span className="mt-1 text-xs text-mirai-text-secondary">
+              前回（2022年12月）{previousCouncil.rate.toFixed(2)}％から＋
+              {(lastCouncil.rate - previousCouncil.rate).toFixed(2)}ポイント
+            </span>
+          )}
         </div>
       )}
       {lastCouncil && <CouncilTurnoutHistory lastCouncil={lastCouncil} />}
@@ -143,7 +152,7 @@ export function TurnoutSection() {
       <Fold summary="年代別の投票率を詳しく見る">
         <p className="mb-3 max-w-[680px] text-xs leading-relaxed text-mirai-text-secondary">
           年代別の資料が公表されている{ageIds.length}
-          件の選挙です。2026年2月の衆議院議員選挙は、市が年代別の資料を公表していないため含みません（推計もしていません）。
+          件の選挙です。2026年2月の衆議院議員選挙と2026年12月の市議会議員選挙は、市が年代別の資料を公表していないため含みません（推計もしていません）。
         </p>
         <TurnoutHeatTable
           caption="年代別の投票率"
@@ -154,7 +163,7 @@ export function TurnoutSection() {
             rates: ageIds.map((id) => turnoutRate(TURNOUT_BY_AGE[id][ai])),
           }))}
         />
-        {lastCouncil && TURNOUT_BY_AGE[lastCouncil.id] && (
+        {previousCouncil && TURNOUT_BY_AGE[previousCouncil.id] && (
           <div className="mt-6">
             <h3 className="text-sm font-bold text-mirai-text">
               市議選どうしの比較（2019年・2022年）
@@ -167,15 +176,15 @@ export function TurnoutSection() {
               rowHeader="年代"
               columns={[
                 // 2022年の列（columnLabel）と同じ書き方にそろえる
-                { label: "2019.01", sub: columnLabel(lastCouncil.id).sub },
-                columnLabel(lastCouncil.id),
+                { label: "2019.01", sub: columnLabel(previousCouncil.id).sub },
+                columnLabel(previousCouncil.id),
               ]}
               minWidthClass="min-w-0"
               rows={AGE_GROUPS.map((age, ai) => ({
                 label: age,
                 rates: [
                   COUNCIL_2019_AGE_RATES[ai],
-                  turnoutRate(TURNOUT_BY_AGE[lastCouncil.id][ai]),
+                  turnoutRate(TURNOUT_BY_AGE[previousCouncil.id][ai]),
                 ],
               }))}
             />
@@ -185,7 +194,7 @@ export function TurnoutSection() {
 
       <Fold summary="投票区別の投票率を詳しく見る">
         <p className="mb-3 max-w-[680px] text-xs leading-relaxed text-mirai-text-secondary">
-          市内13の投票区それぞれの投票率です。投票所の名前は最新の選挙のときのものです。投票所は選挙によって変わったものがあり、2024年より前は、投票区の範囲が同じだったかを確かめられる公開資料がありません。期日前投票は、投票した場所ではなく、その人が住む投票区に数えられています。
+          市内13の投票区それぞれの投票率です。2026年12月分の投票区別資料は公表されていないため含みません。投票所の名前は掲載対象の最新の選挙のときのものです。投票所は選挙によって変わったものがあり、2024年より前は、投票区の範囲が同じだったかを確かめられる公開資料がありません。期日前投票は、投票した場所ではなく、その人が住む投票区に数えられています。
         </p>
         <TurnoutHeatTable
           caption="投票区別の投票率"

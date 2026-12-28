@@ -7,6 +7,7 @@ import { COUNCIL_HISTORY_SOURCE } from "../../shared/council-history";
 import {
   ELECTION_2026,
   ELECTION_DOT_COM_LIST_LINK,
+  ELECTION_RESULTS_2026,
   getElectionPhase,
   PAST_RESULTS_SOURCE_URL,
   POLLING_PLACES_SOURCE_URL,
@@ -15,27 +16,21 @@ import {
 import { formatDateWithWeekday } from "../../shared/format";
 import { TURNOUT_SOURCE_DATE } from "../../shared/turnout-data";
 import { CandidatesSection } from "./candidates-section";
+import { ElectionResultsSection } from "./election-results-section";
 import { MemberRecordsList } from "./member-records-list";
 import { ExtLink, GroupLabel, Section } from "./page-parts";
 import { PhaseStatus } from "./phase-status";
 import { TurnoutSection } from "./turnout-section";
 import { VotingSection } from "./voting-section";
 
-export const ELECTION_2026_PAGE_TITLE = "福津市議会議員選挙2026 投票ガイド";
+export const ELECTION_2026_PAGE_TITLE =
+  "福津市議会議員選挙2026 開票結果・候補者情報";
 
 /**
- * 2026年12月の福津市議会議員選挙の特設ページ（投票ガイド）の本体。
- *
- * 設計は docs/fukutsu/20261114_1900_市議選特設ページ設計書.md（リポジトリ外）の4-1・4-2。
- * 選挙の時期に応じてページの主役を入れ替える「時期対応型」。告示前の今は
- * 「日程・投票の方法 → 候補者の情報 → 議会での記録 → 過去の投票率」の順。
+ * 2026年12月の福津市議会議員選挙の結果と候補者情報のアーカイブ。
  */
 export function Election2026Page() {
   const today = todayInJapan();
-  const hasPublishedCandidates =
-    CANDIDATES_2026_PUBLICATION.publicationStatus === "published" &&
-    CANDIDATES_2026_PUBLICATION.candidates.length > 0;
-
   return (
     <div className="bg-mirai-surface-light pb-12">
       <div className="bg-mirai-gradient">
@@ -47,20 +42,16 @@ export function Election2026Page() {
             {ELECTION_2026_PAGE_TITLE}
           </h1>
           <p className="mt-2 max-w-[680px] text-sm leading-relaxed text-mirai-text-secondary">
-            福津市議会議員選挙について、投票の方法と、これまでの議会での記録をまとめたページです。
+            福津市議会議員選挙の開票結果と候補者情報、投票率の推移をまとめたページです。
           </p>
           <PhaseStatus today={today} />
           <div className="mt-5 grid grid-cols-2 gap-2 sm:max-w-[760px] sm:grid-cols-4">
             {[
-              { href: "#voting", label: "投票の方法を見る" },
-              {
-                href: "#candidates",
-                label: hasPublishedCandidates
-                  ? "立候補者一覧"
-                  : "立候補予定者（参考）",
-              },
+              { href: "#results", label: "開票結果" },
+              { href: "#candidates", label: "候補者一覧" },
+              { href: "#turnout", label: "投票率の推移" },
               { href: "#records", label: "議会での記録" },
-              { href: "#turnout", label: "過去の投票率" },
+              { href: "#schedule", label: "終了した日程" },
             ].map((b) => (
               <a
                 key={b.href}
@@ -81,9 +72,21 @@ export function Election2026Page() {
       </div>
 
       <div className="mx-auto mt-4 flex max-w-[1100px] flex-col gap-4 px-4 sm:px-6 lg:px-8">
-        <GroupLabel>投票する</GroupLabel>
+        <GroupLabel>選挙結果を見る</GroupLabel>
 
-        <Section id="schedule" title="日程">
+        <ElectionResultsSection />
+
+        <GroupLabel>候補者を知る</GroupLabel>
+
+        <CandidatesSection today={today} />
+
+        <GroupLabel>データを見る</GroupLabel>
+
+        <TurnoutSection />
+
+        <GroupLabel>選挙の記録</GroupLabel>
+
+        <Section id="schedule" title="終了した日程">
           <dl className="grid grid-cols-1 gap-3 sm:grid-cols-2 md:grid-cols-[1fr_2fr_1fr_0.7fr]">
             {[
               {
@@ -112,22 +115,20 @@ export function Election2026Page() {
             ))}
           </dl>
           <div className="mt-4 space-y-1 rounded-lg border border-mirai-info-blue bg-mirai-surface-grouped px-3 py-3 text-sm leading-relaxed text-mirai-text-secondary">
-            <p>期日前投票：12月21日（月）〜12月26日（土）8:30〜20:00</p>
             <p>
-              会場：福津市役所別館1階大ホール／津屋崎郷づくり交流センター大会議室（市内のどちらの会場でも投票できます）
+              期日前投票は12月21日（月）〜12月26日（土）8:30〜20:00に実施されました。
             </p>
-            <p>入場券が届いていない・忘れたときも投票できます</p>
+            <p>
+              会場：福津市役所別館1階大ホール／津屋崎郷づくり交流センター大会議室
+            </p>
+            <p>入場券が届いていない・忘れた場合も投票できる案内でした。</p>
           </div>
           <p className="mt-4 rounded-lg border border-mirai-border bg-mirai-surface-light px-3 py-2 text-sm leading-relaxed text-mirai-text-secondary">
-            12月8日に福津市議会が自主解散しました。告示12月20日・投票12月27日は市の案内どおりです。新議員の任期は投票日の12月27日から始まります。
+            12月8日に福津市議会が自主解散しました。告示12月20日・投票12月27日は市の案内どおりに行われました。新議員の任期は投票日の12月27日から始まりました。
           </p>
         </Section>
 
         <VotingSection />
-
-        <GroupLabel>候補者を知る</GroupLabel>
-
-        <CandidatesSection today={today} />
 
         <Section id="records" title="解散前の議員の、議会での記録">
           <MemberRecordsList />
@@ -142,10 +143,6 @@ export function Election2026Page() {
             の「定例会ごとの登壇状況」でも見られます。一般質問の回数は、議員の活動の良し悪しを表すものではありません。
           </p>
         </Section>
-
-        <GroupLabel>データを見る</GroupLabel>
-
-        <TurnoutSection />
 
         <GroupLabel>このページについて</GroupLabel>
 
@@ -166,6 +163,12 @@ export function Election2026Page() {
 
         <Section id="sources" title="出典">
           <ul className="space-y-2 text-xs leading-relaxed text-mirai-text-secondary">
+            <li>
+              開票結果・今回の投票率：
+              <ExtLink href={ELECTION_RESULTS_2026.sourceUrl}>
+                福津市「福津市議会議員一般選挙投開票結果（令和8年12月27日執行）」
+              </ExtLink>
+            </li>
             <li>
               日程・期日前投票・開票：
               <ExtLink href={ELECTION_2026.sourceUrl}>
@@ -214,12 +217,12 @@ export function Election2026Page() {
             </li>
           </ul>
           <p className="mt-2 text-xs leading-relaxed text-mirai-text-secondary">
-            投票率：福津市「
+            過去の投票率：福津市「
             <ExtLink href={PAST_RESULTS_SOURCE_URL}>
               過去の開票結果（令和3年以降）
             </ExtLink>
             」の各開票結果ページと年代別投票状況表（{TURNOUT_SOURCE_DATE}
-            取得）。投票率は市の公表値をそのまま使っています。年代は市の資料のいちばん細かい区分から集計し直したもので、合計が市の公表値と一致することを確かめています。
+            取得）。2026年12月分は上記の確定開票結果を参照しています。投票率は市の公表値をそのまま使っています。年代は市の資料のいちばん細かい区分から集計し直したもので、合計が市の公表値と一致することを確かめています。
           </p>
           <p className="mt-2 text-xs leading-relaxed text-mirai-text-secondary">
             2019年1月以前の市議選の投票率と、2019年1月の年代別投票率：
